@@ -1,50 +1,176 @@
-.DS_Store
+# =====================================================================
+#  .gitignore - bkpsdmaio (CodeIgniter 3)
+#
+#  Prinsip: kode program masuk git, DOKUMEN HASIL UPLOAD / GENERATE TIDAK.
+#  Folder upload tetap ikut ke git hanya lewat file index.html di dalamnya,
+#  supaya foldernya tetap ada di server (banyak upload di kode ini tidak
+#  membuat folder sendiri) dan isinya tidak bisa di-listing dari browser.
+# =====================================================================
 
+
+# ---------------------------------------------------------------------
+# 1. FOLDER ARSIP HASIL UPLOAD (di root proyek)
+#    Pola /arsip*/ mencakup semua folder arsip yang ada sekarang dan yang
+#    nanti ditambahkan, misalnya:
+#    arsipassesment, arsipbkad, arsipberkas, arsipberkaspns,
+#    arsipbkpsdmbacirita, arsipbroadcast, arsipcuti, arsipdiklat,
+#    arsipdisiplin, arsipdpcp, arsipelektronik, arsipgjberkala,
+#    arsipimagemessagewa, arsipimagewa, arsipinovasi, arsipjabatan,
+#    arsipkeluarga, arsiplain, arsiplivechat, arsiporganisasi,
+#    arsippendidikan, arsippenghargaan, arsippeningkatanpenambahangelar,
+#    arsippensiunotomatis, arsippenugasan, arsipperbaikandata,
+#    arsippltkepsek, arsipskp, arsipsosialkultural, arsipsumpah,
+#    arsipsurattugasevent, arsiptimkerja, arsiptpp, arsipusulds
+# ---------------------------------------------------------------------
+/arsip*/**
+!/arsip*/**/
+!/arsip*/**/index.html
+
+
+# ---------------------------------------------------------------------
+# 2. DOKUMEN LAYANAN & FOLDER UPLOAD LAIN DI ROOT
+# ---------------------------------------------------------------------
+# dokumen_layanan/<username>, cuti, pangkat, ujian_dinas, gajiberkala,
+# suratkettidaktubel, suratpidanahukdis, dispensasi, dll.
+/dokumen_layanan/**
+!/dokumen_layanan/**/
+!/dokumen_layanan/**/index.html
+
+/uploads/**
+!/uploads/**/
+!/uploads/**/index.html
+
+# Salinan dokumen layanan cuti yang ditulis ke ./siladen/dokumen_layanan/
+/siladen/dokumen_layanan/
+
+# PDF sementara yang diunduh dari API SIASN
+/temp_pdf_from_api_siasn/**
+!/temp_pdf_from_api_siasn/index.html
+
+/fotopeg/
+
+
+# ---------------------------------------------------------------------
+# 3. FOLDER UPLOAD DI DALAM assets/
+#    (assets/css, js, img, plugins, siladen, new_login, adminkit, dll.
+#     TETAP masuk git karena itu file tampilan)
+# ---------------------------------------------------------------------
+# Foto pegawai
+/assets/fotopeg/**
+!/assets/fotopeg/index.html
+
+# Bukti kegiatan / verifikasi PDM (assets/bukti_kegiatan/<tahun>/<bulan>)
+/assets/bukti_kegiatan/**
+!/assets/bukti_kegiatan/**/
+!/assets/bukti_kegiatan/**/index.html
+
+# Peninjauan absen (assets/peninjauan_absen/<tahun>/<bulan>)
+# folder "contoh" berisi gambar panduan -> tetap masuk git
+/assets/peninjauan_absen/**
+!/assets/peninjauan_absen/**/
+!/assets/peninjauan_absen/**/index.html
+!/assets/peninjauan_absen/contoh/**
+/assets/peninjauan_absensi/
+
+# Rekap absensi yang di-upload / dibuat otomatis
+/assets/upload_rekap_absen/**
+!/assets/upload_rekap_absen/**/
+!/assets/upload_rekap_absen/**/index.html
+/assets/arsipabsensibulanan/
+
+# Dokumen pendukung cuti & disiplin kerja
+/assets/dokumen_pendukung_cuti/**
+!/assets/dokumen_pendukung_cuti/**/
+!/assets/dokumen_pendukung_cuti/**/index.html
+/assets/dokumen_pendukung_disiplin_kerja/**
+!/assets/dokumen_pendukung_disiplin_kerja/**/
+!/assets/dokumen_pendukung_disiplin_kerja/**/index.html
+
+# Gambar pengumuman & foto profil yang di-upload pengguna
+/assets/announcement/**
+!/assets/announcement/index.html
+/assets/profile_picture/**
+!/assets/profile_picture/index.html
+
+# QR code yang dibuat otomatis
+/assets/new_login/images/generatedQr.png
+
+
+# ---------------------------------------------------------------------
+# 4. FILE HASIL GENERATE YANG TERSIMPAN DI ROOT PROYEK
+#    (formulir_cuti_*.pdf, surat_*.pdf, SK_KP_*.pdf, DRH_*.pdf,
+#     Rekap*.pdf/xlsx, excelfile.xlsx, myFile.xlsx, 1718175648.html, dll.)
+#    Hanya berlaku untuk root; PDF/Excel di assets/ tidak terpengaruh.
+# ---------------------------------------------------------------------
+/*.pdf
+/*.xls
+/*.xlsx
+/*.csv
+/*.doc
+/*.docx
+/[0-9]*.html
+/arsipcuti;*
+
+
+# ---------------------------------------------------------------------
+# 5. FILE SEMENTARA, CACHE, LOG & BACKUP
+# ---------------------------------------------------------------------
 application/cache/*
 !application/cache/index.html
+!application/cache/.htaccess
 
 application/logs/*
 !application/logs/index.html
+!application/logs/.htaccess
 
 !application/*/.htaccess
 
+/temp/
+/tmp/
+/backup/
+
+# dump database & arsip kompres
+*.sql
+*.sql.gz
+/db/backup/
+
+
+# ---------------------------------------------------------------------
+# 6. DEPENDENSI COMPOSER
+# ---------------------------------------------------------------------
+/vendor/
 composer.lock
 
-user_guide_src/build/*
-user_guide_src/cilexer/build/*
-user_guide_src/cilexer/dist/*
-user_guide_src/cilexer/pycilexer.egg-info/*
-/vendor/
 
-# IDE Files
-#-------------------------
+# ---------------------------------------------------------------------
+# 7. FILE IDE / EDITOR / SISTEM OPERASI
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+/.vs/
+/.vscode/
 /nbproject/
-.idea/*
-
-## Sublime Text cache files
+.idea/
 *.tmlanguage.cache
 *.tmPreferences.cache
 *.stTheme.cache
 *.sublime-workspace
 *.sublime-project
+
+# bawaan CodeIgniter
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
 /tests/tests/
 /tests/results/
-/uploads
-/arsipdiklat
-/arsipelektronik
-/arsippendidikan
-/arsipjabatan
-/arsipgjberkala
-/arsipskp
-/arsipassesment
-/arsiplain
-/arsipsumpah
-/fotopeg
-/assets/fotopeg
-/arsipcuti
-/arsiptpp
-/arsipperbaikandata
-/dokumen_layanan
-/backup
-/arsipbkpsdmbacirita
-/dokumen_layanan
+
+
+# ---------------------------------------------------------------------
+# 8. (OPSIONAL) KONFIGURASI RAHASIA
+#    Hapus tanda # jika password database / token API tidak ingin ikut
+#    ke GitHub. Konsekuensinya: file ini harus dibuat manual di server
+#    (salin dari database.example.php).
+# ---------------------------------------------------------------------
+# application/config/database.php

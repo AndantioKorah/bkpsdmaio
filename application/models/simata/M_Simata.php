@@ -5763,7 +5763,8 @@ function getSuksesor($jenis_jabatan,$jabatan_target_jpt,$jabatan_target_adm,$jp)
                     $this->db->where('c.eselon', 'III A');
                     $this->db->or_where('c.eselon', 'II A');
                     $this->db->or_where('c.eselon', 'IV A');
-                    $this->db->where('d.id_unitkerjamaster', '5009000');
+                    // $this->db->where('d.id_unitkerjamaster', '5009000');
+                    $this->db->where('d.id_unitkerjamaster', $this_user['id_unitkerjamaster']);
 
                     $this->db->group_end();
                     } else {

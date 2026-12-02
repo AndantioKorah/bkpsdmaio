@@ -836,6 +836,12 @@
             <td class="td-smc-dd">:</td>
             <td class="td-val-dd"><?=$result['nm_lingkup_timkerja']?></td>
           </tr>
+
+           <tr>
+            <td class="td-lab-dd">Tanggal SK</td>
+            <td class="td-smc-dd">:</td>
+            <td class="td-val-dd"><?= formatDateNamaBulan($result['tglsk_timkerja'])?></td>
+          </tr>
   
         </table>
       </div>

@@ -4811,34 +4811,34 @@ function getSuksesor($jenis_jabatan,$jabatan_target_jpt,$jabatan_target_adm,$jp)
             $bulan = date('m');
 
                 $result = $this->db->select('*, a.id as id_m_user,
-                (select berorientasi_pelayanan1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as berorientasi_pelayanan1,
-                (select berorientasi_pelayanan2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as berorientasi_pelayanan2,
-                (select berorientasi_pelayanan3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as berorientasi_pelayanan3,
+                (select berorientasi_pelayanan1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as berorientasi_pelayanan1,
+                (select berorientasi_pelayanan2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as berorientasi_pelayanan2,
+                (select berorientasi_pelayanan3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as berorientasi_pelayanan3,
 
-                (select akuntabel1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as akuntabel1,
-                (select akuntabel2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as akuntabel2,
-                (select akuntabel3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as akuntabel3,
+                (select akuntabel1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as akuntabel1,
+                (select akuntabel2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as akuntabel2,
+                (select akuntabel3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as akuntabel3,
 
 
-                (select kompeten1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kompeten1,
-                (select kompeten2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kompeten2,
-                (select kompeten3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kompeten3,
+                (select kompeten1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kompeten1,
+                (select kompeten2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kompeten2,
+                (select kompeten3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kompeten3,
                 
-                (select harmonis1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as harmonis1,
-                (select harmonis2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as harmonis2,
-                (select harmonis3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as harmonis3,
+                (select harmonis1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as harmonis1,
+                (select harmonis2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as harmonis2,
+                (select harmonis3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as harmonis3,
                 
-                (select loyal1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as loyal1,
-                (select loyal2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as loyal2,
-                (select loyal3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as loyal3,
+                (select loyal1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as loyal1,
+                (select loyal2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as loyal2,
+                (select loyal3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as loyal3,
                 
-                (select adaptif1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as adaptif1,
-                (select adaptif2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as adaptif2,
-                (select adaptif3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as adaptif3,
+                (select adaptif1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as adaptif1,
+                (select adaptif2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as adaptif2,
+                (select adaptif3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as adaptif3,
 
-                (select kolaboratif1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kolaboratif1,
-                (select kolaboratif2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kolaboratif2,
-                (select kolaboratif3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'" and aa.bulan ="'.$bulan.'" and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" limit 1) as kolaboratif3')
+                (select kolaboratif1 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kolaboratif1,
+                (select kolaboratif2 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kolaboratif2,
+                (select kolaboratif3 from db_simata.t_penilaian_sejawat_detail aa where aa.id_peg = b.id_peg and aa.tahun ="'.$tahun.'"  and aa.flag_active = 1 and aa.id_pegpenilai = "'.$this->general_library->getIdPegSimpeg().'" order by aa.id desc limit 1) as kolaboratif3')
                                 ->from('m_user a')
                                 ->join('db_pegawai.pegawai b', 'a.username = b.nipbaru_ws')
                                 ->join('db_pegawai.jabatan c', 'b.jabatan = c.id_jabatanpeg')
@@ -5611,22 +5611,35 @@ function getSuksesor($jenis_jabatan,$jabatan_target_jpt,$jabatan_target_adm,$jp)
                     $this->db->where_in('c.kelas_jabatan', [6,7,8,9]);
                     $this->db->where('a.id_m_bidang ', $this_user['id_m_bidang']);
                     } else if(substr($this_user['nm_unitkerja'], 0, 9) == "Kelurahan")  {
+
                     $this->db->where_in('c.kelas_jabatan', [6,7,8]);
                     if($this_user['id_m_sub_bidang'] != 0){
                     $this->db->where('a.id_m_sub_bidang ', $this_user['id_m_sub_bidang']);
                     } else {
                     $this->db->where('a.id_m_bidang ', $this_user['id_m_bidang']);
-
+                    $this->db->where('c.nama_jabatan like', '%Sekretaris Kelurahan%');
                     }
+                    
+                    // $this->db->or_where_in('c.kelas_jabatan', [8]);
+                    // $this->db->where('a.id_m_bidang ', $this_user['id_m_bidang']);
+
                     } else if(substr($this_user['nm_unitkerja'], 0, 6) == "Bagian")  {
                     $this->db->where_in('c.kelas_jabatan', [6,7,8,9,10,11,12]);
                     $this->db->where('b.skpd', $this_user['skpd']);
                     } else if(substr($this_user['nm_unitkerja'], 0, 9) == "Kecamatan")  {
                     $this->db->group_start(); 
-                    $this->db->or_where_in('c.kelas_jabatan', [7,8,9,11]);
+                    // $this->db->or_where_in('c.kelas_jabatan', [7,8,9,11]);
+                    // $this->db->where('b.skpd', $this_user['skpd']);
+                    // $this->db->where('a.id_m_sub_bidang ', $this_user['id_m_sub_bidang']);
+                    // $this->db->order_by('c.kelas_jabatan', 'DESC');
+
+                    $this->db->or_where_in('c.kelas_jabatan', [6,7]);
                     $this->db->where('b.skpd', $this_user['skpd']);
-                    $this->db->where('a.id_m_sub_bidang ', $this_user['id_m_sub_bidang']);
+                    // $this->db->where('a.id_m_sub_bidang ', $this_user['id_m_sub_bidang']);
+                    $this->db->or_where_in('c.kelas_jabatan', [9]);
+                    $this->db->where('a.id_m_sub_bidang', $this_user['id_m_sub_bidang']);
                     $this->db->order_by('c.kelas_jabatan', 'DESC');
+
                     $this->db->group_end();
                     } else if($this_user['id_m_sub_bidang'] == 0) {
                     $this->db->where_in('c.kelas_jabatan', [6,7,8,11,12]);

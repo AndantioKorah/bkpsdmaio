@@ -980,7 +980,7 @@ function kirimBkad(id,status){
               var extension = doc[doc.length - 1]
 
               var fileSize = this.files[0].size/1024;
-              var MaxSize = 1024;
+              var MaxSize = 2048;
 
               if (extension != "pdf"){
                 errortoast("Harus File PDF")

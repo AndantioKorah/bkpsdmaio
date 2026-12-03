@@ -7428,6 +7428,9 @@ public function submitEditJabatan(){
         $metaData = json_decode($dataCuti['meta_data'], true);
         $tahunExce = null;
         $keteranganVerifCuti = $dataVerif['keterangan'];
+        if($this->general_library->isProgrammer()){
+            // dd($metaData);
+        }
         unset($dataVerif['keterangan']);
 
         $this->db->trans_begin();
@@ -7455,6 +7458,8 @@ public function submitEditJabatan(){
                         'sisa' => floatval($vDv),
                         'updated_by' => $this->general_library->getId()
                     ]);
+
+            $metaData['sisa_cuti'][$expl[2]] = $vDv;
         }
 
         $message = "[PERMOHONAN CUTI] \n\nSelamat ".greeting().", \nYth. ".getNamaPegawaiFull($dataCuti).", data Permohonan Cuti Anda telah ";
@@ -7481,6 +7486,7 @@ public function submitEditJabatan(){
             $this->db->where('id', $dataCuti['id'])
                     ->update('t_verif_sisa_cuti', [
                         'status_verifikasi' => 1,
+                        'meta_data' => json_encode($metaData),
                         'updated_by' => $this->general_library->getId(),
                         'tanggal_verif' => date('Y-m-d H:i:s'),
                         'id_m_user_verif' => $this->general_library->getId()

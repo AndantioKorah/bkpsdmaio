@@ -17534,7 +17534,7 @@ for ($count = 0; $count < count($datapost['id_anak']); $count++) {
 
 
         $this->db->select('a.pendidikan,a.jk,a.pangkat')
-            ->from('db_pegawai.pegawaix a')
+            ->from('db_pegawai.pegawai a')
                     ->join('db_pegawai.unitkerja b', 'a.skpd = b.id_unitkerja')
                     ->join('db_pegawai.jabatan c', 'a.jabatan = c.id_jabatanpeg', 'left')
                     // ->where_in('a.statuspeg', [1,2,3])

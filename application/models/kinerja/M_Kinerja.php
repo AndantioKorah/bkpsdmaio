@@ -3878,9 +3878,17 @@
 
         if($pegawai){
             if(!$presentaseTpp){
+                $id_unitkerja = 0;
+                if(isset($pegawai[0]['id_unitkerja'])){
+                    $id_unitkerja = $pegawai[0]['id_unitkerja'];
+                } else if(isset($pegawai['id_unitkerja'])) {
+                    $id_unitkerja = $pegawai['id_unitkerja'];
+                } else {
+                    $id_unitkerja = $data['id_unitkerja'];
+                }
                 $mPresentaseTpp = $this->db->select('*')
                                 ->from('m_presentase_tpp')
-                                ->where('id_unitkerja', $pegawai[0]['id_unitkerja'])
+                                ->where('id_unitkerja', $id_unitkerja)
                                 ->where('flag_active', 1)
                                 ->order_by('kelas_jabatan', 'asc')
                                 ->get()->result_array();
@@ -3914,7 +3922,7 @@
                 if(!isset($presentaseTpp[$result[$p['id_m_user']]['kelas_jabatan']]['prestasi_kerja'])){
                     // dd($presentaseTpp[$result[$p['id_m_user']]['kelas_jabatan']]);
                     // dd($result[$p['id_m_user']]);
-                    dd($p); // di sini dibuka dd nya
+                    // dd($p); // di sini dibuka dd nya
                 }
                 $result[$p['id_m_user']]['prestasi_kerja'] =
                 $presentaseTpp[$result[$p['id_m_user']]['kelas_jabatan']]['prestasi_kerja'];

@@ -1040,6 +1040,7 @@
 			|| stringStartWith('Kepala Sekolah', $this->general_library->getNamaJabatan())
 			|| stringStartWith('Kepala Taman', $this->general_library->getNamaJabatan())
 			|| $this->general_library->isHakAkses('pengurusan_tpp_perangkat_daerah')
+			|| $this->general_library->isHakAkses('view_rekap_hukdis')
 			){ ?>
 			<li class="sidebar-item ">
 				<a title="indikator" class="sidebar-link sidebar-link-child" href="<?=base_url('rekapitulasi/penilaian/produktivitas')?>">
@@ -1074,7 +1075,8 @@
 			<?php } ?>
 			<?php if($this->general_library->isProgrammer() || $this->general_library->isAdminAplikasi() 
 			|| $this->general_library->isHakAkses('menu_bidang_pekin') 
-			|| $this->general_library->getBidangUser() == ID_BIDANG_PEKIN){ ?>
+			|| $this->general_library->getBidangUser() == ID_BIDANG_PEKIN
+			|| $this->general_library->isHakAkses('view_rekap_hukdis')){ ?>
 				<li class="sidebar-item ">
 					<a title="Rekapitulasi Hukuman Disipllin" class="sidebar-link sidebar-link-child" href="<?=base_url('rekap/hukdis')?>">
 						<i class="align-middle me-2 far fa-circle"></i>Hukuman Disiplin

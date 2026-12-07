@@ -3426,7 +3426,7 @@ class C_Kepegawaian extends CI_Controller
 				]);
 				$random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
 
-				$file_pdf = 'Draf_SK_Kenaikan_Gaji_Berkala_'.$nama.'.pdf';
+				$file_pdf = $random_number.'_Draf_SK_Kenaikan_Gaji_Berkala_'.$nama.'.pdf';
 
 				$url1 = 'arsipusulds/'.$tahun.'/'.$bulan.'/'.$file_pdf;
 	            $url2 = 'dokumen_layanan/gajiberkala/'.$file_pdf;

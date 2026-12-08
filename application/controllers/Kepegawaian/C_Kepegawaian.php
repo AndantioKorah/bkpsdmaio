@@ -626,7 +626,7 @@ class C_Kepegawaian extends CI_Controller
 			$data['satyalencana'] = $this->kepegawaian->getDataSatyalencanaPegawai($nip);
 			$data['plt_kepsek'] = $this->kepegawaian->getDataPltKepsek($data['profil_pegawai']['id_m_user']);
 			$data['satyalencana'] = $this->kepegawaian->getDataSatyalencanaPegawai($nip);
-			
+			$data['hd'] = $this->kepegawaian->getDataDisiplinSedangBerat($id_peg['id_peg']);
 			render('kepegawaian/V_ProfilPegawai', '', '', $data);
 		}
 	}
@@ -668,7 +668,7 @@ class C_Kepegawaian extends CI_Controller
 
 		$data['layananSelesai'] = $this->kepegawaian->cekLayananSelesai();
 		$data['satyalencana'] = $this->kepegawaian->getDataSatyalencanaPegawai($this->general_library->getUserName());
-
+		$data['hd'] = $this->kepegawaian->getDataDisiplinSedangBerat($id_peg['id_peg']);
 		// dd($data['layananSelesai']);
 		// dd(1);
 
@@ -3326,6 +3326,16 @@ class C_Kepegawaian extends CI_Controller
 			public function submitEditSuketLayanan()
 		{ 
 			echo json_encode($this->kepegawaian->submitEditSuketLayanan());
+		}
+
+		public function submitEditSuketTidakPidana()
+		{ 
+			echo json_encode($this->kepegawaian->submitEditSuketTidakPidana());
+		}
+
+		public function submitEditSuketTidakHd()
+		{ 
+			echo json_encode($this->kepegawaian->submitEditSuketTidakHd());
 		}
 
 			public function submitEditFormCuti()

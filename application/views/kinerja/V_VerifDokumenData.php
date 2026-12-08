@@ -121,7 +121,7 @@
                     <form id="form_verif_modal">
                         <div class="form-group col-lg-12">
                             <label style="font-weight: bold;">KETERANGAN</label>
-                            <textarea name="" style="width: 100%;" id='modal_ket_verif' rows=5></textarea>
+                            <textarea name="keterangan" style="width: 100%;" id='modal_ket_verif' rows=5></textarea>
                         </div>
                         <div class="form-group col-lg-12">
                             <label style="font-weight: bold;">DATA YANG DAPAT DIUBAH</label>
@@ -189,7 +189,7 @@
             method: 'post',
             data: {
                 list_id : $('.btn_verif_'+$('#id_modal_verif').val()).data('list_id'),
-                keterangan: $('#modal_ket_verif').html(),
+                keterangan: $('#modal_ket_verif').val(),
                 flag_fix_tanggal: $('#flag_fix_tanggal').is(":checked"),
                 flag_fix_jenis_disiplin: $('#flag_fix_jenis_disiplin').is(":checked"),
                 flag_fix_dokumen_upload: $('#flag_fix_dokumen_upload').is(":checked")
@@ -204,7 +204,8 @@
                     $('#count_ditolak').html(rs.data.ditolak)
                     $('#count_batal').html(rs.data.batal)
                     $('#tr_'+$('#id_modal_verif').val()).hide();
-                    $(this).modal('hide')
+                    $('#modal_verif_dokumen_pendukung').modal('hide')
+                    // $(this).modal('hide')
                     $('#btn_close_modal').click()
                 } else {
                     errortoast(rs.message)

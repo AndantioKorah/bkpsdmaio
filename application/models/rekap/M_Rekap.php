@@ -1723,9 +1723,9 @@
                                 ->join('db_pegawai.jabatan b', 'a.id_jabatan = b.id_jabatanpeg')
                                 ->join('m_user c', 'a.id_m_user = c.id')
                                 ->join('db_pegawai.pegawai d', 'c.username = d.nipbaru_ws')
-                                ->join('db_pegawai.pangkat e', 'd.pangkat = e.id_pangkat')
+                                ->join('db_pegawai.pangkat e', 'd.pangkat = e.id_pangkat', 'left')
                                 ->join('db_pegawai.unitkerja f', 'a.id_unitkerja = f.id_unitkerja')
-                                ->join('m_pangkat g', 'd.pangkat = g.id_pangkat')
+                                ->join('m_pangkat g', 'd.pangkat = g.id_pangkat', 'left')
                                 ->join('db_pegawai.statuspeg h', 'd.statuspeg = h.id_statuspeg')
                                 // ->where('a.id_unitkerja', $id_unitkerja)
                                 ->where('a.flag_active', 1);

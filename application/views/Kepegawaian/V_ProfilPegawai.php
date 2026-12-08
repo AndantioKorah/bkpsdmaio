@@ -360,6 +360,7 @@
               <li class="nav-item nav-item-profile" role="presentation">
                 <button class="nav-link nav-link-profile" id="pills-data_lain-tab" data-bs-toggle="pill" data-bs-target="#pills-data_lain" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Data Lainnya</button>
               </li>
+              
             </ul>
 
             <div class="col-lg-12">
@@ -526,8 +527,19 @@
               <div class="tab-pane show active" id="pills-data_kepeg" role="tabpanel" aria-labelledby="pills-data_kepeg-tab">
                 <div id="">
                  <!-- data kepegawaian  -->
+                  
+                  <?php if(isset($hd)) {?>
+                  <?php if($hd) {?>
+              <div class="col-lg-12 text-left" >
+                <span class="sp_profi" style="color:red;font-size:18px;">
+                <i class="fa fa-square" aria-hidden="true"></i> <b> ASN terkena hukuman disiplin sedang/berat</b>
+                </span>
+              </div>
+              <?php } ?>
+              <?php } ?>
+
                 <div class="col-lg-12 div_label text-left">
-                <span class="sp_label">
+                <span class="sp_label" >
                   Perangkat Daerah
                 </span>
               </div>
@@ -1506,7 +1518,7 @@ aria-labelledby="myLargeModalLabel" aria-hidden="true">
 
       <?php if(isset($layananSelesai['code']) AND ($layananSelesai['code'] == 1)){ ?>
 				<?php if($this->general_library->isProgrammer()){ ?>
-         $('#btnmodalsurvei').click()
+        //  $('#btnmodalsurvei').click()
         //  $('#modal-survei').load('<?=base_url('login/C_Login/loadAnnouncement')?>')
     <?php } ?>
     <?php } ?>

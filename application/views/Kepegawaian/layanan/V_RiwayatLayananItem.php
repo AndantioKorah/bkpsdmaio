@@ -14,7 +14,7 @@
            <th class="text-left">Surat Rekomendasi</th>
             <th class="text-left">SKP</th>
            <?php } else { ?>
-          <th class="text-left">Surat Pengantar</th>
+          <th class="text-left" style="width:25%;">Surat Pengantar</th>
           <?php } ?>
           <?php if($m_layanan == 12 || $m_layanan == 13 || $m_layanan == 23 || $m_layanan == 25 || $m_layanan == 26 || $m_layanan == 28) { ?>
           <th class="text-left">Surat Pernyataan tidak sedang Hukuman Disiplin</th>
@@ -73,22 +73,45 @@
               <?php } else { ?>
                   <td class="text-left"><?=$rs['keterangan']?></td>
               <?php } ?>
-            <td>
+            <td class="text-left">
             <?php if($rs['file_pengantar']) { ?>
             <button href="#modal_view_file" onclick="openFilePengantar('<?=$rs['file_pengantar']?>')" data-toggle="modal" class="btn btn-sm btn-navy-outline">
             <i class="fa fa-file-pdf"></i></button>
+             <button
+                data-id_m_layanan = <?=$rs['id_m_layanan'];?>
+                data-id="<?=$rs['id_t_layanan'];?>"
+                data-file_pengantar="<?=$rs['file_pengantar'];?>" 
+                id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahSp">
+                <i class="fa fa-edit"></i> Ubah   
+                </button>
             <?php } ?>
             </td>
-            <?php if($m_layanan == 12 || $m_layanan == 13 || $m_layanan == 23 || $m_layanan == 25 || $m_layanan == 26 || $m_layanan == 28 || $m_layanan == 39) { ?>
+          <?php if($m_layanan == 12 || $m_layanan == 13 || $m_layanan == 23 || $m_layanan == 25 || $m_layanan == 26 || $m_layanan == 28 || $m_layanan == 39) { ?>
           <td class="text-left">
           <button href="#modal_view_file" onclick="openSuratKeterangan('<?=$rs['surat_pernyataan_tidak_hd']?>')" data-toggle="modal" class="btn btn-sm btn-navy-outline">
           <i class="fa fa-file-pdf"></i></button>
+            <button
+                data-id_m_layanan = <?=$rs['id_m_layanan'];?>
+                data-id="<?=$rs['id_t_layanan'];?>"
+                data-surat_pernyataan_tidak_hd="<?=$rs['surat_pernyataan_tidak_hd'];?>" 
+                id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahspth">
+                <i class="fa fa-edit"></i> Ubah   
+                </button>
           </td>
           <?php } ?>
             <?php if($m_layanan == 23) { ?>
           <td class="text-left">
           <button href="#modal_view_file" onclick="openSuratKeterangan('<?=$rs['surat_pernyataan_tidak_pidana']?>')" data-toggle="modal" class="btn btn-sm btn-navy-outline">
           <i class="fa fa-file-pdf"></i></button>
+          
+                 <button
+                data-id_m_layanan = <?=$rs['id_m_layanan'];?>
+                data-id="<?=$rs['id_t_layanan'];?>"
+                data-surat_pernyataan_tidak_pidana="<?=$rs['surat_pernyataan_tidak_pidana'];?>" 
+                id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahsptp">
+                <i class="fa fa-edit"></i> Ubah   
+                </button>
+
           </td>
           <?php } ?>
             <?php if($m_layanan == 39) { ?>
@@ -162,13 +185,13 @@
                 <?php if($rs['status'] == 5 || $rs['status'] == 7) { ?>
                 <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
                 <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button
+                <!-- <button
                 data-id_m_layanan = <?=$rs['id_m_layanan'];?>
                 data-id="<?=$rs['id_t_layanan'];?>"
                 data-file_pengantar="<?=$rs['file_pengantar'];?>" 
                 id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahSp">
-                <i class="fa fa-edit"></i> Ubah Surat Pengantar 
-                </button>
+                <i class="fa fa-edit"></i> Ubah Surat Pengantar  
+                </button> -->
                 </div>
                 <div class="btn-group mr-2" role="group" aria-label="Second group">
                 <button onclick="ajukanKembali('<?=$rs['id_t_layanan']?>')" class="btn btn-sm btn-primary">Ajukan Kembali <i class="fa fa-arrow-right"></i></button> 
@@ -178,13 +201,13 @@
               </div>
               
                  <?php if($m_layanan == 12 || $m_layanan == 13 || $m_layanan == 23) { ?>
-                <button
+                <!-- <button
                     data-id_m_layanan = <?=$rs['id_m_layanan'];?>
                 data-id="<?=$rs['id_t_layanan'];?>"
                 data-surat_pernyataan_tidak_hd="<?=$rs['surat_pernyataan_tidak_hd'];?>" 
                 id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2 mt-2" data-toggle="modal" data-target="#modalUbahSuket">
                 <i class="fa fa-edit"></i> Ubah Surat Pernyataan 
-                </button>
+                </button> -->
                  <?php } ?>
               <?php } ?>
               <?php } else if($rs['id_m_layanan'] == 6 || $rs['id_m_layanan'] == 7 || $rs['id_m_layanan'] == 8 || $rs['id_m_layanan'] == 9 || $rs['id_m_layanan'] == 29) { ?>
@@ -192,13 +215,13 @@
                 <?php if($rs['status'] == 2 || $rs['status'] == 6) { ?>
                 <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
                 <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button
+                <!-- <button
                 data-id_m_layanan="<?=$rs['id_m_layanan'];?>"
                 data-id="<?=$rs['id_t_layanan'];?>"
                 data-file_pengantar="<?=$rs['file_pengantar'];?>" 
                 id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahSp">
                 <i class="fa fa-edit"></i> Ubah Surat Pengantar
-                </button>
+                </button> -->
                 </div>
                 <div class="btn-group mr-2" role="group" aria-label="Second group">
                 <button onclick="ajukanKembali('<?=$rs['id_t_layanan']?>')" class="btn btn-sm btn-primary">Ajukan Kembali <i class="fa fa-arrow-right"></i></button> 
@@ -209,19 +232,21 @@
                 <?php if($rs['status'] == 6) { ?>
                 <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
                 <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button
+                <!-- <button
                 data-id_m_layanan="<?=$rs['id_m_layanan'];?>"
                 data-id="<?=$rs['id_t_layanan'];?>"
                 data-file_pengantar="<?=$rs['file_pengantar'];?>" 
                 id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahSp">
                 <i class="fa fa-edit"></i> Ubah Surat Pengantar 
-                </button>
+                </button> -->
                 </div>
                 <div class="btn-group mr-2" role="group" aria-label="Second group">
                 <button onclick="ajukanKembali('<?=$rs['id_t_layanan']?>')" class="btn btn-sm btn-primary">Ajukan Kembali <i class="fa fa-arrow-right"></i></button> 
                 </div>
               </div>
+              
               <?php } ?>
+              
                 <?php } ?>
          
                 <?php } else { ?>
@@ -241,13 +266,13 @@
                 <?php } else { ?>
                 <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
                 <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button
+                <!-- <button
                 data-id_m_layanan="<?=$rs['id_m_layanan'];?>"
                 data-id="<?=$rs['id_t_layanan'];?>"
                 data-file_pengantar="<?=$rs['file_pengantar'];?>" 
                 id="btn_verifikasi" type="button" class="btn btn-sm btn-info ml-2" data-toggle="modal" data-target="#modalUbahSp">
                 <i class="fa fa-edit"></i> Ubah Surat Pengantar 
-                </button>
+                </button> -->
                 <?php } ?>
 
 
@@ -328,8 +353,64 @@
         <input type="hidden" name="file_pengantar" id="file_pengantar">
         <input type="hidden" name="id_m_layanan" id="id_m_layanan" >
         <div class="form-group">
-        <label>Surat </label>
+        <label>Surat Pengantar</label>
         <input  class="form-control my-image-field" type="file" id="pdf_surat_pengantar_ubah" name="file"   />
+        <span style="color:red;">* Maksimal Ukuran File : 1 MB</span><br>
+      </div>
+    
+      <button id="btn_submit_sp" class="btn btn-primary" style="float: right;">Simpan</button>
+    </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalUbahsptp" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      <form method="post" id="form_ubah_surat_pernyataan_tidak_pidana" enctype="multipart/form-data" >
+        <input type="hidden" name="id_pengajuan" id="id_pengajuan">
+        <input type="hidden" name="surat_pernyataan_tidak_pidana" id="surat_pernyataan_tidak_pidana">
+        <input type="hidden" name="id_m_layanan" id="id_m_layanan" >
+        <div class="form-group">
+        <label>
+          Surat Pernyataan tidak sedang menjalani proses pidana penjara berdasarkan putusan pengadilan yang berkekuatan hukum tetap (bermaterai Rp. 10.000) </label>
+        <input  class="form-control my-image-field" type="file" id="pdf_surat_pengantar_ubah_suket_pidana" name="file"   />
+        <span style="color:red;">* Maksimal Ukuran File : 1 MB</span><br>
+      </div>
+    
+      <button id="btn_submit_sp" class="btn btn-primary" style="float: right;">Simpan</button>
+    </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalUbahspth" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      <form method="post" id="form_ubah_surat_pernyataan_tidak_hd" enctype="multipart/form-data" >
+        <input type="hidden" name="id_pengajuan" id="id_pengajuan">
+        <input type="hidden" name="surat_pernyataan_tidak_hd" id="surat_pernyataan_tidak_hd">
+        <input type="hidden" name="id_m_layanan" id="id_m_layanan" >
+        <div class="form-group">
+        <label>
+         Surat Pernyataan Tidak Pernah Dijatuhi Hukuman Disiplin dari Perangkat Daerah </label>
+        <input  class="form-control my-image-field" type="file" id="pdf_surat_pengantar_ubah_suket_hd" name="file"   />
         <span style="color:red;">* Maksimal Ukuran File : 1 MB</span><br>
       </div>
     
@@ -605,6 +686,11 @@ function ajukanKembali(id){
                                if(id_layanan == 40){
                                 loadListRiwayatCutiBesar()
                                }
+                               if(id_layanan == 23){
+                                loadListRiwayatSuratPidana()
+                               }
+
+                                
 
                                
                            }, error: function(e){
@@ -640,6 +726,26 @@ function ajukanKembali(id){
                 var div = $(event.relatedTarget) // Tombol dimana modal di tampilkan
                 var modal = $(this)
                 modal.find('#file_pengantar').attr("value",div.data('file_pengantar'));
+                modal.find('#id_pengajuan').attr("value",div.data('id'));
+                modal.find('#id_m_layanan').attr("value",div.data('id_m_layanan'));
+                
+            });
+
+              $('#modalUbahsptp').on('show.bs.modal', function (event) {
+    
+                var div = $(event.relatedTarget) // Tombol dimana modal di tampilkan
+                var modal = $(this)
+                modal.find('#surat_pernyataan_tidak_pidana').attr("value",div.data('surat_pernyataan_tidak_pidana'));
+                modal.find('#id_pengajuan').attr("value",div.data('id'));
+                modal.find('#id_m_layanan').attr("value",div.data('id_m_layanan'));
+                
+            });
+
+            $('#modalUbahspth').on('show.bs.modal', function (event) {
+    
+                var div = $(event.relatedTarget) // Tombol dimana modal di tampilkan
+                var modal = $(this)
+                modal.find('#surat_pernyataan_tidak_hd').attr("value",div.data('surat_pernyataan_tidak_hd'));
                 modal.find('#id_pengajuan').attr("value",div.data('id'));
                 modal.find('#id_m_layanan').attr("value",div.data('id_m_layanan'));
                 
@@ -843,6 +949,85 @@ function ajukanKembali(id){
      });  
        
      }); 
+
+     $('#form_ubah_surat_pernyataan_tidak_pidana').on('submit', function(e){  
+     
+     e.preventDefault();
+     var formvalue = $('#form_ubah_surat_pernyataan_tidak_pidana');
+     var form_data = new FormData(formvalue[0]);
+     var ins = document.getElementById('pdf_surat_pengantar_ubah_suket_pidana').files.length;
+     var id_layanan = "<?=$m_layanan;?>"
+    //  document.getElementById('btn_submit_sp').disabled = true;
+    //  $('#btn_submit_sp').html('Loading.... <i class="fas fa-spinner fa-spin"></i>')
+   
+     $.ajax({  
+     url:"<?=base_url("kepegawaian/C_Kepegawaian/submitEditSuketTidakPidana")?>",
+     method:"POST",  
+     data:form_data,  
+     contentType: false,  
+     cache: false,  
+     processData:false,  
+     // dataType: "json",
+     success:function(res){ 
+         console.log(res)
+         var result = JSON.parse(res); 
+         console.log(result)
+         if(result.success == true){
+             successtoast(result.msg)
+                setTimeout(function() {$("#modalUbahSp").trigger( "click" );}, 1000);
+                 setTimeout(function() {$("#modalUbahsptp").trigger( "click" );}, 1000);
+                 setTimeout(function() {$("#modalUbahspth").trigger( "click" );}, 1000);
+                setTimeout(function() {$("#modalUbahSuket").trigger( "click" );}, 1000);
+                const myTimeout = setTimeout(loadListRiwayatSuratPidana, 2000);
+           } else {
+             errortoast(result.msg)
+             return false;
+           } 
+         
+     }  
+     });  
+       
+     });
+
+
+$('#form_ubah_surat_pernyataan_tidak_hd').on('submit', function(e){  
+     
+     e.preventDefault();
+     var formvalue = $('#form_ubah_surat_pernyataan_tidak_hd');
+     var form_data = new FormData(formvalue[0]);
+     var ins = document.getElementById('pdf_surat_pengantar_ubah_suket_hd').files.length;
+     var id_layanan = "<?=$m_layanan;?>"
+    //  document.getElementById('btn_submit_sp').disabled = true;
+    //  $('#btn_submit_sp').html('Loading.... <i class="fas fa-spinner fa-spin"></i>')
+   
+     $.ajax({  
+     url:"<?=base_url("kepegawaian/C_Kepegawaian/submitEditSuketTidakHd")?>",
+     method:"POST",  
+     data:form_data,  
+     contentType: false,  
+     cache: false,  
+     processData:false,  
+     // dataType: "json",
+     success:function(res){ 
+         console.log(res)
+         var result = JSON.parse(res); 
+         console.log(result)
+         if(result.success == true){
+             successtoast(result.msg)
+                setTimeout(function() {$("#modalUbahSp").trigger( "click" );}, 1000);
+                 setTimeout(function() {$("#modalUbahsptp").trigger( "click" );}, 1000);
+                 setTimeout(function() {$("#modalUbahspth").trigger( "click" );}, 1000);
+                setTimeout(function() {$("#modalUbahSuket").trigger( "click" );}, 1000);
+                const myTimeout = setTimeout(loadListRiwayatSuratPidana, 2000);
+           } else {
+             errortoast(result.msg)
+             return false;
+           } 
+         
+     }  
+     });  
+       
+     });
 
 </script>
 <?php } else { ?>

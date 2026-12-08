@@ -6003,6 +6003,20 @@ public function submitEditJabatan(){
                         ->get()->result_array();
     }
 
+    public function getDataDisiplinSedangBerat($id){
+        return $this->db->select('a.*')
+                        ->from('db_pegawai.pegdisiplin a')
+                        ->where('a.id_pegawai', $id)
+                        ->where('a.flag_active', 1)
+                        ->where('a.status = 2')
+                        ->where_in('a.hd',[20,30])
+                        ->where('a.tgl_mulaiberlaku <', date('Y-m-d'))
+                        ->where('a.tgl_selesaiberlaku >', date('Y-m-d'))
+                        ->order_by('a.tgl_selesaiberlaku', 'desc')
+                        ->limit(1)
+                        ->get()->result_array();
+    }
+
     public function loadDataDrh($nip){
         $rs['riwayat_pendidikan'] = null;
         $rs['riwayat_pangkat'] = null;
@@ -15903,6 +15917,102 @@ public function getFileForVerifLayanan()
     
             $random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
             $filename = $random_number."_SUKET_TIDAK_HUKDIS.pdf";
+            $config['upload_path']          = $target_dir;
+            $config['allowed_types']        = 'pdf';
+            $config['encrypt_name']			= FALSE;
+            $config['overwrite']			= TRUE;
+            $config['detect_mime']			= TRUE; 
+            $config['file_name']            = "$filename"; 
+
+		$this->load->library('upload', $config);
+		// coba upload file		
+		if (!$this->upload->do_upload('file')) {
+
+			$data['error']    = strip_tags($this->upload->display_errors());            
+            $res = array('msg' => 'Data gagal disimpan', 'success' => false, 'error' => $data['error']);
+            return $res;
+
+		} else {
+			$dataFile = $this->upload->data();
+            $id = $datapost['id_pengajuan'];
+            $data["surat_pernyataan_tidak_hd"] = $filename;
+            $this->db->where('id', $id)
+                    ->update('t_layanan', $data);
+            $res = array('msg' => 'Data berhasil disimpan', 'success' => true);
+		}
+        
+
+        if($this->db->trans_status() == FALSE){
+            $this->db->trans_rollback();
+            $res = array('msg' => 'Data gagal disimpan', 'success' => false);
+        } else {
+            $this->db->trans_commit();
+        }
+    
+        return $res;
+
+       }
+
+       public function submitEditSuketTidakPidana(){
+
+        $datapost = $this->input->post();
+        $id_m_layanan = $datapost['id_m_layanan'];
+
+        $target_dir	= './dokumen_layanan/suratpidanahukdis';
+
+        $this->db->trans_begin();
+    
+            $random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
+            $filename = "surat_pernyataan_tidak_pidana"."_$random_number".".pdf";
+            
+            $config['upload_path']          = $target_dir;
+            $config['allowed_types']        = 'pdf';
+            $config['encrypt_name']			= FALSE;
+            $config['overwrite']			= TRUE;
+            $config['detect_mime']			= TRUE; 
+            $config['file_name']            = "$filename"; 
+
+		$this->load->library('upload', $config);
+		// coba upload file		
+		if (!$this->upload->do_upload('file')) {
+
+			$data['error']    = strip_tags($this->upload->display_errors());            
+            $res = array('msg' => 'Data gagal disimpan', 'success' => false, 'error' => $data['error']);
+            return $res;
+
+		} else {
+			$dataFile = $this->upload->data();
+            $id = $datapost['id_pengajuan'];
+            $data["surat_pernyataan_tidak_pidana"] = $filename;
+            $this->db->where('id', $id)
+                    ->update('t_layanan', $data);
+            $res = array('msg' => 'Data berhasil disimpan', 'success' => true);
+		}
+        
+
+        if($this->db->trans_status() == FALSE){
+            $this->db->trans_rollback();
+            $res = array('msg' => 'Data gagal disimpan', 'success' => false);
+        } else {
+            $this->db->trans_commit();
+        }
+    
+        return $res;
+
+       }
+
+       public function submitEditSuketTidakHd(){
+
+        $datapost = $this->input->post();
+        $id_m_layanan = $datapost['id_m_layanan'];
+
+        $target_dir	= './dokumen_layanan/suratpidanahukdis';
+
+        $this->db->trans_begin();
+    
+            $random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
+            $filename = "surat_pernyataan_tidak_hd"."_$random_number".".pdf";
+            
             $config['upload_path']          = $target_dir;
             $config['allowed_types']        = 'pdf';
             $config['encrypt_name']			= FALSE;

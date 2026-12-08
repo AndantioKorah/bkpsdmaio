@@ -16006,7 +16006,19 @@ public function getFileForVerifLayanan()
         $datapost = $this->input->post();
         $id_m_layanan = $datapost['id_m_layanan'];
 
+        if($id_m_layanan == 23){
         $target_dir	= './dokumen_layanan/suratpidanahukdis';
+        } else if($id_m_layanan == 12 || $id_m_layanan == 13 || $id_m_layanan == 14 || $id_m_layanan == 15 || $id_m_layanan == 16 || $id_m_layanan == 30 || $id_m_layanan == 31){
+        $target_dir	= './dokumen_layanan/jabatan_fungsional/surat_ket_hd';
+        } else if($id_m_layanan == 25 || $id_m_layanan == 26){
+        $target_dir	= './dokumen_layanan/tugasbelajar';
+        } else if($id_m_layanan == 28){
+        $target_dir	= './dokumen_layanan/mutasi_pindah_masuk';
+        }
+
+        
+
+        
 
         $this->db->trans_begin();
     

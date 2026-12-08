@@ -17,10 +17,10 @@
           <th class="text-left" style="width:25%;">Surat Pengantar</th>
           <?php } ?>
           <?php if($m_layanan == 12 || $m_layanan == 13 || $m_layanan == 23 || $m_layanan == 25 || $m_layanan == 26 || $m_layanan == 28) { ?>
-          <th class="text-left">Surat Pernyataan tidak sedang Hukuman Disiplin</th>
+          <th class="text-left" style="width:25%;">Surat Pernyataan tidak sedang Hukuman Disiplin</th>
           <?php } ?>
           <?php if($m_layanan == 23) { ?>
-          <th class="text-left">Surat Pernyataan tidak sedang menjalani proses pidana</th>
+          <th class="text-left" style="width:25%;">Surat Pernyataan tidak sedang menjalani proses pidana</th>
           <?php } ?>
           <?php if($m_layanan == 10) { ?>
           <th class="text-left">SK Perbaikan Data</th>
@@ -1018,7 +1018,19 @@ $('#form_ubah_surat_pernyataan_tidak_hd').on('submit', function(e){
                  setTimeout(function() {$("#modalUbahsptp").trigger( "click" );}, 1000);
                  setTimeout(function() {$("#modalUbahspth").trigger( "click" );}, 1000);
                 setTimeout(function() {$("#modalUbahSuket").trigger( "click" );}, 1000);
+
+          if(id_layanan == 23){
                 const myTimeout = setTimeout(loadListRiwayatSuratPidana, 2000);
+          }
+
+          if(id_layanan == 12 || id_layanan == 13 || id_layanan == 14 || id_layanan == 15 || id_layanan == 16 || id_layanan == 30){
+          const myTimeout = setTimeout(loadListRiwayatLayananJabfung, 2000);
+          }
+
+          if(id_layanan == 25 || id_layanan == 26){
+           const myTimeout = setTimeout(loadListRiwayatTugasBelajar, 2000);
+          }
+
            } else {
              errortoast(result.msg)
              return false;

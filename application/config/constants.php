@@ -206,7 +206,7 @@ define('CONVERTED_NOMOR_HP_KABAN', '6281356240019');
 define('NOMOR_HP_KABAN', '081356240019');
 
 define('ALAMAT_BKPSDM', 'Jalan Balai Kota No. 1, Manado, 95124');
-define('WEBSITE_BKPSDM', 'bkd.manadokota.go.id');
+define('WEBSITE_BKPSDM', 'bkpsdm.manadokota.go.id');
 define('EMAIL_BKPSDM', 'bkpsdm@manadokota.go.id');
 
 define('BKPSDM_BACIRITA_PUBLIC_KEY', 'SERTIFIKAT_BKPSDM_BACIRITA_0028312');

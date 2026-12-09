@@ -409,7 +409,13 @@
         <input type="hidden" name="id_m_layanan" id="id_m_layanan" >
         <div class="form-group">
         <label>
-         Surat Pernyataan Tidak Pernah Dijatuhi Hukuman Disiplin dari Perangkat Daerah </label>
+           <?php if($rs['id_m_layanan'] == 39) { ?>
+           Surat Kegiatan 
+           <?php } else { ?>
+           Surat Pernyataan Tidak Pernah Dijatuhi Hukuman Disiplin dari Perangkat Daerah 
+           <?php } ?>
+         
+        </label>
         <input  class="form-control my-image-field" type="file" id="pdf_surat_pengantar_ubah_suket_hd" name="file"   />
         <span style="color:red;">* Maksimal Ukuran File : 1 MB</span><br>
       </div>
@@ -1029,6 +1035,9 @@ $('#form_ubah_surat_pernyataan_tidak_hd').on('submit', function(e){
 
           if(id_layanan == 25 || id_layanan == 26){
            const myTimeout = setTimeout(loadListRiwayatTugasBelajar, 2000);
+          }
+          if(id_layanan == 39){
+           const myTimeout = setTimeout(loadListRiwayatCutiBesar, 2000);
           }
 
            } else {

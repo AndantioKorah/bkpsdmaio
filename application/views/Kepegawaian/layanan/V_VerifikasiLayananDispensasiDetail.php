@@ -732,7 +732,14 @@ function openPresensiTab(){
                 url: '<?=base_url("kepegawaian/C_Kepegawaian/submitVerifikasiPengajuanLayanan")?>',
                 method: 'post',
                 data: $(this).serialize(),
-                success: function(datares){
+                success: function(res){
+                   console.log(res)
+                   var result = JSON.parse(res);
+                  console.log(result.code)
+
+                  if(result.code == 0) {
+                  errortoast(result.message)
+                  } else {
                   successtoast('Data Berhasil Diverifikasi')
                   if(status == 1){
                     $('#btn_upload_sk').show()
@@ -741,7 +748,10 @@ function openPresensiTab(){
                   }
                   $('#btn_tolak_verifikasi').show()
                   $('#btn_verifikasi').hide()
-                  location.reload()
+                  // location.reload()
+
+                  }
+                  
                 }, error: function(e){
                     errortoast('Terjadi Kesalahan')
                 }

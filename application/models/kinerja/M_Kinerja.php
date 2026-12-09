@@ -2157,12 +2157,12 @@
 
         $this->db->trans_begin();
 
-        $temp_filename = json_decode($filename, true);
-        if($temp_filename && $temp_filename[0] != ""){
+        // $temp_filename = json_decode($filename, true);
+        // if($temp_filename && $temp_filename[0] != ""){
             $temp_filename = $filename;
-        } else {
-            $temp_filename = null;
-        }
+        // } else {
+        //     $temp_filename = null;
+        // }
 
         $temp_data = $this->db->select('*')
                             ->from('t_dokumen_pendukung')
@@ -2269,9 +2269,8 @@
                     } else {
                         $insert_data[$i]['keterangan'] = $disiplin[1];
                     }
-                   
                     $insert_data[$i]['pengurangan'] = $disiplin[2];
-                    $insert_data[$i]['dokumen_pendukung'] = $temp_filename ? $temp_filename : $temp_data['dokumen_pendukung'];
+                    $insert_data[$i]['dokumen_pendukung'] = $temp_filename ? $temp_filename : $temp_data[0]['dokumen_pendukung'];
                     $insert_data[$i]['created_by'] = $this->general_library->getId();
                     if($this->general_library->isProgrammer() 
                     || $this->general_library->isAdminAplikasi() || $this->general_library->getUnitKerjaPegawai() == ID_BIDANG_PEKIN) {

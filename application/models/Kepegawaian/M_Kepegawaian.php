@@ -6607,6 +6607,7 @@ public function submitEditJabatan(){
                             ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                             ->where('a.id', $resp['cuti']['id'])
                             ->get()->row_array();
+                    $this->inputDokumenPendukungCuti($dataCuti);
 
                     $master = $this->db->select('*')
                             ->from('m_jenis_layanan')
@@ -6821,7 +6822,7 @@ public function submitEditJabatan(){
             if($exists){
                 $ket_tambahan = 'Proses telah disetujui, silahkan menjalankan Cuti. SK Cuti sedang menunggu Digital Signature oleh Kepala BKPSDM Kota Manado.';
                 if($exists['url_sk']){
-                    $ket_tambahan = 'SK Cuti sudah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
+                    $ket_tambahan = 'SK Cuti s`udah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
                 }
             }
 
@@ -6982,6 +6983,7 @@ public function submitEditJabatan(){
                             ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                             ->where('a.id', $resp['cuti']['id'])
                             ->get()->row_array();
+                    $this->inputDokumenPendukungCuti($dataCuti);
 
                     $master = $this->db->select('*')
                             ->from('m_jenis_layanan')
@@ -8265,12 +8267,14 @@ public function submitEditJabatan(){
                                     ->get()->result_array();
 
         $result = null;
-        $riwayat = $this->db->select('a.*, a.status_pengajuan_cuti, c.nm_cuti, d.id as id_progress_cuti, e.id_t_nomor_surat, e.flag_active as flag_active_usul_ds')
+        $riwayat = $this->db->select('a.*, a.status_pengajuan_cuti, c.nm_cuti, d.id as id_progress_cuti, e.id_t_nomor_surat, 
+            e.flag_active as flag_active_usul_ds, f.id as id_t_dokumen_pendukung')
                     ->from('t_pengajuan_cuti a')
                     // ->join('m_status_pengajuan_cuti b', 'a.id_m_status_pengajuan_cuti = b.id')
                     ->join('db_pegawai.cuti c', 'a.id_cuti = c.id_cuti')
                     ->join('t_progress_cuti d', 'd.id_t_pengajuan_cuti = a.id AND d.flag_verif = 1', 'left')
                     ->join('t_usul_ds e', 'a.id = e.ref_id AND e.table_ref = "t_pengajuan_cuti"', 'left')
+                    ->join('t_dokumen_pendukung f', 'a.random_string = f.random_string AND f.status = 2 AND f.flag_active = 1', 'left')
                     ->where('a.id_m_user', $this->general_library->getId())
                     ->where('a.flag_active', 1)
                     // ->where('e.flag_active', 1)
@@ -8764,6 +8768,7 @@ public function submitEditJabatan(){
                                 ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                                 ->where('a.id', $data['id'])
                                 ->get()->row_array();
+                        $this->inputDokumenPendukungCuti($dataCuti);
     
                         $master = $this->db->select('*')
                                 ->from('m_jenis_layanan')
@@ -8895,6 +8900,41 @@ public function submitEditJabatan(){
         }
 
         return $res;
+    }
+
+    public function inputDokumenPendukungCuti($data){
+        // if($this->general_library->getId() == 107){
+            $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
+            if($hariKerja){
+                $dokumen_pendukung = null;
+                $i = 0;
+                foreach($hariKerja[3] as $h){
+                    $explode = explode("-", $h);
+                    $dokumen_pendukung[$i] = [
+                        'id_m_user' => $data['id_m_user'],
+                        'id_m_jenis_disiplin_kerja' => 17,
+                        'tanggal' => $explode[2],
+                        'bulan' => $explode[1],
+                        'tahun' => $explode[0],
+                        'keterangan' => 'Cuti',
+                        'random_string' => $data['random_string'],
+                        'pengurangan' => 0,
+                        'status' => 2,
+                        'keterangan_verif' => '',
+                        'tanggal_verif' => date('Y-m-d H:i:s'),
+                        'id_m_user_verif' => 1,
+                        'flag_outside' => 1,
+                        'url_outside' => null,
+                        'created_by' => 1,
+                    ];
+                    $i++;
+                }
+                if($dokumen_pendukung){
+                    $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                }
+            }
+        // }
+        // dd($data);
     }
 
     public function batalVerifikasiPermohonanCuti($id, $kepalapd = 0, $kepalabkpsdm = 0){
@@ -10362,38 +10402,53 @@ public function submitEditJabatan(){
                             ->where('a.skpd', ID_UNITKERJA_BKPSDM)
                             ->get()->row_array();
 
-                    //upload di dokumen pendukung
-                    $dokumen_pendukung = null;
-                    $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
-                    if($hariKerja){
-                        $i = 0;
-                        foreach($hariKerja[3] as $h){
-                            $explode = explode("-", $h);
-                            $dokumen_pendukung[$i] = [
-                                'id_m_user' => $data['id_m_user'],
-                                'id_m_jenis_disiplin_kerja' => 17,
-                                'tanggal' => $explode[2],
-                                'bulan' => $explode[1],
-                                'tahun' => $explode[0],
-                                'keterangan' => 'Cuti',
-                                'pengurangan' => 0,
-                                'status' => 2,
-                                'keterangan_verif' => '',
-                                'tanggal_verif' => date('Y-m-d H:i:s'),
-                                // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
-                                'id_m_user_verif' => $this->general_library->getId(),
-                                'flag_outside' => 1,
-                                'url_outside' => $filepath,
-                                // 'created_by' => $kepala_bkpsdm['id_m_user'],
-                                'created_by' => $this->general_library->getId(),
-                                'random_string' => $data['random_string']
-                            ];
-                            $i++;
+                    // cek jika sudah ada dokpen
+                    $existsDokPen = $this->db->select('*')
+                                            ->from('t_dokumen_pendukung')
+                                            ->where('flag_active', 1)
+                                            ->where('random_string', $data['random_string'])
+                                            ->get()->row_array();
+
+                    if($existsDokPen){ // kalau ada dokpen, update
+                        $this->db->where('random_string', $data['random_string'])
+                                ->update('t_dokumen_pendukung', [
+                                    'updated_by' => $this->general_library->getId(),
+                                    'id_m_user_verif' => $this->general_library->getId(),
+                                    'url_outside' => $filepath,
+                                ]);
+                    } else { // kalau belum ada, input
+                        $dokumen_pendukung = null;
+                        $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
+                        if($hariKerja){
+                            $i = 0;
+                            foreach($hariKerja[3] as $h){
+                                $explode = explode("-", $h);
+                                $dokumen_pendukung[$i] = [
+                                    'id_m_user' => $data['id_m_user'],
+                                    'id_m_jenis_disiplin_kerja' => 17,
+                                    'tanggal' => $explode[2],
+                                    'bulan' => $explode[1],
+                                    'tahun' => $explode[0],
+                                    'keterangan' => 'Cuti',
+                                    'pengurangan' => 0,
+                                    'status' => 2,
+                                    'keterangan_verif' => '',
+                                    'tanggal_verif' => date('Y-m-d H:i:s'),
+                                    // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
+                                    'id_m_user_verif' => $this->general_library->getId(),
+                                    'flag_outside' => 1,
+                                    'url_outside' => $filepath,
+                                    // 'created_by' => $kepala_bkpsdm['id_m_user'],
+                                    'created_by' => $this->general_library->getId(),
+                                    'random_string' => $data['random_string']
+                                ];
+                                $i++;
+                            }
                         }
-                    }
-                    
-                    if($dokumen_pendukung){
-                        $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        
+                        if($dokumen_pendukung){
+                            $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        }
                     }
 
                     // upload pegcuti

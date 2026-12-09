@@ -1309,7 +1309,6 @@
                                     ->where('a.nipbaru_ws', '196903102002122007')
                                     ->where('id_m_status_pegawai', 1)
                                     ->get()->row_array();
-
         } else if($id_unitkerja == 5004001){ // wenang
             $result['sek'] = $this->db->select('a.nipbaru, a.nama, a.gelar1, a.gelar2, b.nm_pangkat, a.tmtpangkat, a.tmtcpns, d.nm_unitkerja, a.nipbaru_ws,
                                     e.id as id_m_user, a.flag_bendahara, e.nama_jabatan, e.kepalaskpd')
@@ -1318,7 +1317,7 @@
                                     ->join('db_pegawai.unitkerja d', 'a.skpd = d.id_unitkerja')
                                     ->join('db_pegawai.jabatan e', 'a.jabatan = e.id_jabatanpeg')
                                     ->join('m_user e', 'a.nipbaru_ws = e.username')
-                                    ->where('a.nipbaru_ws', '199404082016091003')
+                                    ->where('a.nipbaru_ws', '197311012000121004')
                                     ->where('id_m_status_pegawai', 1)
                                     ->get()->row_array();
 
@@ -1723,9 +1722,9 @@
                                 ->join('db_pegawai.jabatan b', 'a.id_jabatan = b.id_jabatanpeg')
                                 ->join('m_user c', 'a.id_m_user = c.id')
                                 ->join('db_pegawai.pegawai d', 'c.username = d.nipbaru_ws')
-                                ->join('db_pegawai.pangkat e', 'd.pangkat = e.id_pangkat')
+                                ->join('db_pegawai.pangkat e', 'd.pangkat = e.id_pangkat', 'left')
                                 ->join('db_pegawai.unitkerja f', 'a.id_unitkerja = f.id_unitkerja')
-                                ->join('m_pangkat g', 'd.pangkat = g.id_pangkat')
+                                ->join('m_pangkat g', 'd.pangkat = g.id_pangkat', 'left')
                                 ->join('db_pegawai.statuspeg h', 'd.statuspeg = h.id_statuspeg')
                                 // ->where('a.id_unitkerja', $id_unitkerja)
                                 ->where('a.flag_active', 1);

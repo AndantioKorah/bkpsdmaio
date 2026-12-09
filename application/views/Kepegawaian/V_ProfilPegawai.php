@@ -490,7 +490,7 @@
                   <?php } ?>
                 </span>
               </div>
-              <?php if($this->general_library->isProgrammer()){ ?>
+              <?php if($this->general_library->isPegawaiBkpsdm()){ ?>
                 <div class="col-lg-12 div_label text-left">
                   <span class="sp_label">
                     Telegram

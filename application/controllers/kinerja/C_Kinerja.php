@@ -672,24 +672,31 @@ class C_Kinerja extends CI_Controller
         }
     }
 
-     public function reuploadDisiplinKerja($random_string)
-    {
-	$this->load->library('image_lib');
+    public function reuploadDisiplinKerja($random_string) {
+        $this->load->library('image_lib');
         $countfiles = 0;
         $nama_file = '[""]';
         if(isset($_FILES['files']['name'])){
             $countfiles = count($_FILES['files']['name']);
         }
-
+        // if($this->general_library->getId() == 16){
+        //     dd(json_encode($_FILES['files']));
+        //     dd($this->input->post());
+        // }
         $res = array('msg' => 'Data berhasil disimpan', 'success' => true);
         $ress = 1;
-        if (isset($_FILES['files']['name']) && implode($_FILES['files']['name']) == "") {
-            $nama_file = '[""]';
-            $image = $nama_file;
+        if ((isset($_FILES['files']['name']) && implode($_FILES['files']['name']) == "") || !isset($_FILES['files'])) {
+            // if($this->general_library->getId() == 16){
+            //     dd('asdasd');
+            // }
+            // $image = $nama_file;
             // $dataPost = $this->input->post();
-            echo json_encode($this->kinerja->reuploadDisiplinKerja($this->input->post(), $image, $random_string));
+            echo json_encode($this->kinerja->reuploadDisiplinKerja($this->input->post(), null, $random_string));
             // $this->kinerja->createLaporanKegiatan($dataPost,$image);
         } else {
+            // if($this->general_library->getId() == 16){
+            //     dd(json_encode($_FILES));
+            // }
             for ($i = 0; $i < $countfiles; $i++) {
                 if (!empty($_FILES['files']['name'][$i])) {
                     $data = null;

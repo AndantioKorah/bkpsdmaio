@@ -1855,6 +1855,9 @@ class C_Kepegawaian extends CI_Controller
 	}
 
 	public function saveVerifikasiPermohonanCuti($status, $id){
+		// if($this->general_library->getId() == 107){
+		// 	dd("asd");
+        // }
 		$data['result'] = null;
 		if($status == 1 || $status == 0){
 			$data['result'] = $this->kepegawaian->saveVerifikasiPermohonanCuti($status, $id);
@@ -4737,5 +4740,9 @@ class C_Kepegawaian extends CI_Controller
 
 	public function requestTokenTelegram($id, $transaksi){
 		echo json_encode($this->kepegawaian->requestTokenTelegram($id, $transaksi));
+	}
+
+	public function sendTestMessageTelegram($userid){
+		echo json_encode($this->kepegawaian->sendTestMessageTelegram($userid));
 	}
 }

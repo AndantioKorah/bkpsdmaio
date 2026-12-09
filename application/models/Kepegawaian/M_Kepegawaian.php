@@ -6607,6 +6607,7 @@ public function submitEditJabatan(){
                             ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                             ->where('a.id', $resp['cuti']['id'])
                             ->get()->row_array();
+                    $this->inputDokumenPendukungCuti($dataCuti);
 
                     $master = $this->db->select('*')
                             ->from('m_jenis_layanan')
@@ -6821,7 +6822,7 @@ public function submitEditJabatan(){
             if($exists){
                 $ket_tambahan = 'Proses telah disetujui, silahkan menjalankan Cuti. SK Cuti sedang menunggu Digital Signature oleh Kepala BKPSDM Kota Manado.';
                 if($exists['url_sk']){
-                    $ket_tambahan = 'SK Cuti sudah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
+                    $ket_tambahan = 'SK Cuti s`udah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
                 }
             }
 
@@ -6982,6 +6983,7 @@ public function submitEditJabatan(){
                             ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                             ->where('a.id', $resp['cuti']['id'])
                             ->get()->row_array();
+                    $this->inputDokumenPendukungCuti($dataCuti);
 
                     $master = $this->db->select('*')
                             ->from('m_jenis_layanan')
@@ -8764,6 +8766,7 @@ public function submitEditJabatan(){
                                 ->join('db_pegawai.unitkerja g', 'd.skpd = g.id_unitkerja')
                                 ->where('a.id', $data['id'])
                                 ->get()->row_array();
+                        $this->inputDokumenPendukungCuti($dataCuti);
     
                         $master = $this->db->select('*')
                                 ->from('m_jenis_layanan')
@@ -8895,6 +8898,13 @@ public function submitEditJabatan(){
         }
 
         return $res;
+    }
+
+    public function inputDokumenPendukungCuti($data){
+        if($this->general_library->getId() == 107){
+            dd("adssadasdsadasd");
+        }
+        // dd($data);
     }
 
     public function batalVerifikasiPermohonanCuti($id, $kepalapd = 0, $kepalabkpsdm = 0){

@@ -12,8 +12,16 @@
           </div>
           <div class="col-lg-12 text-right mt-2">
             <hr>
-            <button id="btn_delete_integrasi" type="button" onclick="deleteUserIdTelegram('<?=$res['id']?>')" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Hapus</button>
-            <button disabled style="display: none;" id="btn_delete_integrasi_loading" type="button" class="btn btn-danger btn-sm"><i class="fa fa-spin fa-spinner"></i> Menghapus...</button>
+            <div class="row">
+              <div class="col-lg-6 col-md-6 col-sm-6">
+                <!-- <button id="button_test" type="button" onclick="sendTestMessage('<?=$res['id']?>')" class="btn btn-info btn-sm">Tes Pesan</button>
+                <button disabled style="display: none;" id="button_test_loading" type="button" class="btn btn-info btn-sm"><i class="fa fa-spin fa-spinner"></i> Menghapus...</button> -->
+              </div>
+              <div class="col-lg-6 col-md-6 col-sm-6">
+                <button id="btn_delete_integrasi" type="button" onclick="deleteUserIdTelegram('<?=$res['id']?>')" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Hapus</button>
+                <button disabled style="display: none;" id="btn_delete_integrasi_loading" type="button" class="btn btn-danger btn-sm"><i class="fa fa-spin fa-spinner"></i> Menghapus...</button>
+              </div>
+            </div>
           </div>
         <?php } else { ?>
           <form id="form_integrasi_telegram">
@@ -103,6 +111,30 @@
             errortoast('Terjadi Kesalahan')
         }
       })
+  }
+
+  function sendTestMessage(id){
+    $('#btn_test').hide()
+    $('#btn_test_loading').show()
+    $.ajax({
+        url: '<?=base_url("kepegawaian/C_Kepegawaian/sendTestMessageTelegram/")?>'+id,
+        method: 'post',
+        data: null,
+        success: function(data){
+            let resp = JSON.parse(data)
+            if(resp.code == 0){
+              successtoast('Request Test Berhasil Dilakukan')
+            } else {
+              errortoast(resp.message)
+            }
+            $('#btn_test').show()
+            $('#btn_test_loading').hide()
+        }, error: function(e){
+            $('#btn_test').show()
+            $('#btn_test_loading').hide()
+            errortoast('Terjadi Kesalahan')
+        }
+    })
   }
 
   function deleteUserIdTelegram(id){

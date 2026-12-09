@@ -8901,9 +8901,37 @@ public function submitEditJabatan(){
     }
 
     public function inputDokumenPendukungCuti($data){
-        if($this->general_library->getId() == 107){
-            dd("adssadasdsadasd");
-        }
+        // if($this->general_library->getId() == 107){
+            $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
+            if($hariKerja){
+                $dokumen_pendukung = null;
+                $i = 0;
+                foreach($hariKerja[3] as $h){
+                    $explode = explode("-", $h);
+                    $dokumen_pendukung[$i] = [
+                        'id_m_user' => $data['id_m_user'],
+                        'id_m_jenis_disiplin_kerja' => 17,
+                        'tanggal' => $explode[2],
+                        'bulan' => $explode[1],
+                        'tahun' => $explode[0],
+                        'keterangan' => 'Cuti',
+                        'random_string' => $data['random_string'],
+                        'pengurangan' => 0,
+                        'status' => 2,
+                        'keterangan_verif' => '',
+                        'tanggal_verif' => date('Y-m-d H:i:s'),
+                        'id_m_user_verif' => 1,
+                        'flag_outside' => 1,
+                        'url_outside' => "",
+                        'created_by' => 1,
+                    ];
+                    $i++;
+                }
+                if($dokumen_pendukung){
+                    $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                }
+            }
+        // }
         // dd($data);
     }
 
@@ -10372,38 +10400,52 @@ public function submitEditJabatan(){
                             ->where('a.skpd', ID_UNITKERJA_BKPSDM)
                             ->get()->row_array();
 
-                    //upload di dokumen pendukung
-                    $dokumen_pendukung = null;
-                    $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
-                    if($hariKerja){
-                        $i = 0;
-                        foreach($hariKerja[3] as $h){
-                            $explode = explode("-", $h);
-                            $dokumen_pendukung[$i] = [
-                                'id_m_user' => $data['id_m_user'],
-                                'id_m_jenis_disiplin_kerja' => 17,
-                                'tanggal' => $explode[2],
-                                'bulan' => $explode[1],
-                                'tahun' => $explode[0],
-                                'keterangan' => 'Cuti',
-                                'pengurangan' => 0,
-                                'status' => 2,
-                                'keterangan_verif' => '',
-                                'tanggal_verif' => date('Y-m-d H:i:s'),
-                                // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
-                                'id_m_user_verif' => $this->general_library->getId(),
-                                'flag_outside' => 1,
-                                'url_outside' => $filepath,
-                                // 'created_by' => $kepala_bkpsdm['id_m_user'],
-                                'created_by' => $this->general_library->getId(),
-                                'random_string' => $data['random_string']
-                            ];
-                            $i++;
+                    // cek jika sudah ada dokpen
+                    $existsDokPen = $this->db->select('*')
+                                            ->from('t_dokumen_pendukung')
+                                            ->where('flag_active', 1)
+                                            ->where('random_string', $data['random_string']);
+
+                    if($existsDokPen){ // kalau ada dokpen, update
+                        $this->db->where('random_string', $data['random_string'])
+                                ->update('t_dokumen_pendukung', [
+                                    'updated_by' => $this->general_library->getId(),
+                                    'id_m_user_verif' => $this->general_library->getId(),
+                                    'url_outisde' => $filepath,
+                                ]);
+                    } else { // kalau belum ada, input
+                        $dokumen_pendukung = null;
+                        $hariKerja = countHariKerjaDateToDate($data['tanggal_mulai'], $data['tanggal_akhir']);
+                        if($hariKerja){
+                            $i = 0;
+                            foreach($hariKerja[3] as $h){
+                                $explode = explode("-", $h);
+                                $dokumen_pendukung[$i] = [
+                                    'id_m_user' => $data['id_m_user'],
+                                    'id_m_jenis_disiplin_kerja' => 17,
+                                    'tanggal' => $explode[2],
+                                    'bulan' => $explode[1],
+                                    'tahun' => $explode[0],
+                                    'keterangan' => 'Cuti',
+                                    'pengurangan' => 0,
+                                    'status' => 2,
+                                    'keterangan_verif' => '',
+                                    'tanggal_verif' => date('Y-m-d H:i:s'),
+                                    // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
+                                    'id_m_user_verif' => $this->general_library->getId(),
+                                    'flag_outside' => 1,
+                                    'url_outside' => $filepath,
+                                    // 'created_by' => $kepala_bkpsdm['id_m_user'],
+                                    'created_by' => $this->general_library->getId(),
+                                    'random_string' => $data['random_string']
+                                ];
+                                $i++;
+                            }
                         }
-                    }
-                    
-                    if($dokumen_pendukung){
-                        $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        
+                        if($dokumen_pendukung){
+                            $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        }
                     }
 
                     // upload pegcuti

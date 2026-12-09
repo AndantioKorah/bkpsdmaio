@@ -8267,12 +8267,14 @@ public function submitEditJabatan(){
                                     ->get()->result_array();
 
         $result = null;
-        $riwayat = $this->db->select('a.*, a.status_pengajuan_cuti, c.nm_cuti, d.id as id_progress_cuti, e.id_t_nomor_surat, e.flag_active as flag_active_usul_ds')
+        $riwayat = $this->db->select('a.*, a.status_pengajuan_cuti, c.nm_cuti, d.id as id_progress_cuti, e.id_t_nomor_surat, 
+            e.flag_active as flag_active_usul_ds, f.id as id_t_dokumen_pendukung')
                     ->from('t_pengajuan_cuti a')
                     // ->join('m_status_pengajuan_cuti b', 'a.id_m_status_pengajuan_cuti = b.id')
                     ->join('db_pegawai.cuti c', 'a.id_cuti = c.id_cuti')
                     ->join('t_progress_cuti d', 'd.id_t_pengajuan_cuti = a.id AND d.flag_verif = 1', 'left')
                     ->join('t_usul_ds e', 'a.id = e.ref_id AND e.table_ref = "t_pengajuan_cuti"', 'left')
+                    ->join('t_dokumen_pendukung f', 'a.random_string = f.random_string AND f.status = 2 AND f.flag_active = 1', 'left')
                     ->where('a.id_m_user', $this->general_library->getId())
                     ->where('a.flag_active', 1)
                     // ->where('e.flag_active', 1)

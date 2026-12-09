@@ -99,7 +99,9 @@
                 // if(!$rs['id_progress_cuti']){
                 if((!$rs['id_t_nomor_surat'] && $rs['flag_ds_cuti'] != 1) || ($rs['id_t_nomor_surat'] && $rs['flag_active_usul_ds'] != 1)){ // jika belum input nomor surat dan belum selesai, bisa dihapus
             ?>
-              <button onclick="deletePermohonanCuti('<?=$rs['id']?>')" type="button" class="btn btn-sm btn-danger">Hapus </button>
+              <?php if($rs['id_t_dokumen_pendukung'] == null){ ?>
+                <button onclick="deletePermohonanCuti('<?=$rs['id']?>')" type="button" class="btn btn-sm btn-danger">Hapus </button>
+              <?php } ?>
             <?php } ?>
           <?php } else { ?>
             <?php if(isset($rs['status_verifikasi_operator']) && $rs['status_verifikasi_operator'] == 0){ ?>

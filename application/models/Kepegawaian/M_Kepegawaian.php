@@ -8922,7 +8922,7 @@ public function submitEditJabatan(){
                         'tanggal_verif' => date('Y-m-d H:i:s'),
                         'id_m_user_verif' => 1,
                         'flag_outside' => 1,
-                        'url_outside' => "",
+                        'url_outside' => null,
                         'created_by' => 1,
                     ];
                     $i++;
@@ -10404,14 +10404,15 @@ public function submitEditJabatan(){
                     $existsDokPen = $this->db->select('*')
                                             ->from('t_dokumen_pendukung')
                                             ->where('flag_active', 1)
-                                            ->where('random_string', $data['random_string']);
+                                            ->where('random_string', $data['random_string'])
+                                            ->get()->row_array();
 
                     if($existsDokPen){ // kalau ada dokpen, update
                         $this->db->where('random_string', $data['random_string'])
                                 ->update('t_dokumen_pendukung', [
                                     'updated_by' => $this->general_library->getId(),
                                     'id_m_user_verif' => $this->general_library->getId(),
-                                    'url_outisde' => $filepath,
+                                    'url_outside' => $filepath,
                                 ]);
                     } else { // kalau belum ada, input
                         $dokumen_pendukung = null;

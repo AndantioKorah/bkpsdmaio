@@ -403,7 +403,7 @@ ol {
             <p>
               <h4>
             <b style="color:red;">
-              Layanan Peningkatan Pendidikan / Penambahan Gelar sudah ditutup dan akan dibuka kembali pada periode berikutnya.<br>
+              Layanan Satyalancana sudah ditutup dan akan dibuka kembali pada periode berikutnya.<br>
             </b>
           </h4>
           </p>

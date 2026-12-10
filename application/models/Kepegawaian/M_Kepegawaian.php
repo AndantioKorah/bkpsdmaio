@@ -17198,6 +17198,9 @@ public function checkListIjazahCpns($id, $id_pegawai){
         } else if($this->input->post('id_layanan') == 18) {
         $this->db->where_in('id', [18,19,20])
         ->update('m_layanan', $data);
+        } else if($this->input->post('id_layanan') == 36) {
+        $this->db->where_in('id', [36,37,38])
+        ->update('m_layanan', $data);
         }
     }
 

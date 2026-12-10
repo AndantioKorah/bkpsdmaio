@@ -109,7 +109,7 @@ input:checked + .slider .off
 </style>
 
 
-<?php if($id_m_layanan == 6 || $id_m_layanan == 7 || $id_m_layanan == 8 || $id_m_layanan == 9 || $id_m_layanan == 21 || $id_m_layanan == 29 || $id_m_layanan == 18) { ?>
+<?php if($id_m_layanan == 6 || $id_m_layanan == 7 || $id_m_layanan == 8 || $id_m_layanan == 9 || $id_m_layanan == 21 || $id_m_layanan == 29 || $id_m_layanan == 18 || $id_m_layanan == 36 || $id_m_layanan == 37 || $id_m_layanan == 38) { ?>
 
   <?php $status = null; if($status_layanan['status'] == 1) {
     $status = 'checked';

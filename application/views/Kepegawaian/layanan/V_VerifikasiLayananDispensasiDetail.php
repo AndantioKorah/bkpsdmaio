@@ -739,6 +739,7 @@ function openPresensiTab(){
 
                   if(result.code == 0) {
                   errortoast(result.message)
+                  location.reload()
                   } else {
                   successtoast('Data Berhasil Diverifikasi')
                   if(status == 1){
@@ -748,7 +749,7 @@ function openPresensiTab(){
                   }
                   $('#btn_tolak_verifikasi').show()
                   $('#btn_verifikasi').hide()
-                  // location.reload()
+                  location.reload()
 
                   }
                   

@@ -12864,12 +12864,14 @@ public function getDataDokPendukung($id_user,$tanggal_mulai){
     $date = new DateTime($dateString);
     $tanggal = $date->format('j');
     $bulan = $date->format('n'); 
+    $tahun = $date->format('Y'); 
 
     $this->db->select('*')
             ->from('t_dokumen_pendukung a')
             ->where('a.flag_active', 1)
             ->where('a.tanggal', $tanggal)
             ->where('a.bulan', $bulan)
+            ->where('a.tahun', $tahun)
             ->where('a.id_m_user', $id_user)
             ->where('a.flag_active', 1);
     return $this->db->get()->result_array();
@@ -13902,7 +13904,7 @@ public function getFileForVerifLayanan()
 
     public function submitVerifikasiPengajuanLayanan(){
         $res['code'] = 0;
-        $res['message'] = 'ok';
+        $res['message'] = 'Pengajuan dispensasi ditolak';
         $res['data'] = null;
 
         $datapost = $this->input->post();
@@ -14067,7 +14069,7 @@ public function getFileForVerifLayanan()
                 ];
         $this->db->insert('t_notifikasi', $notifikasi);
 
-        if($dataPengajuan[0]['id_m_layanan'] == 39){
+        if($dataPengajuan[0]['id_m_layanan'] == 39 && $dataPengajuan[0]['status'] == 1){
 
         $data['jenis_disiplin'] = "15;Dispensasi;0;5;0";
         $tgl = date('m/d/Y', strtotime($dataPengajuan[0]['tanggal_dispen_mulai']))." - ".date('m/d/Y', strtotime($dataPengajuan[0]['tanggal_dispen_selesai']));
@@ -14302,6 +14304,9 @@ public function getFileForVerifLayanan()
                     
                     if($dokumen_pendukung){
                         $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        $res['code'] = 1;
+                        $res['message'] = 'Berhasil verfikasi data';
+                        $res['data'] = null;
                     }
         }
 

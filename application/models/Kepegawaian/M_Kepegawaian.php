@@ -6811,6 +6811,12 @@ public function submitEditJabatan(){
 
         $userIdTelegramSender = $chat['user_id'];
 
+        $userSender = $this->db->select('*')
+                            ->from('m_user')
+                            ->where('flag_active', 1)
+                            ->where('user_id_telegram', $chat['user_id'])
+                            ->get()->row_array();
+
         // cek jika pengirim adalah progress yang aktif
         if($progress['indexAktif'] == 0){ // verifikasi sudah selesai
             $exists = $this->db->select('*')
@@ -6822,7 +6828,7 @@ public function submitEditJabatan(){
             if($exists){
                 $ket_tambahan = 'Proses telah disetujui, silahkan menjalankan Cuti. SK Cuti sedang menunggu Digital Signature oleh Kepala BKPSDM Kota Manado.';
                 if($exists['url_sk']){
-                    $ket_tambahan = 'SK Cuti s`udah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
+                    $ket_tambahan = 'SK Cuti sudah ditandatangani secara digital oleh Kepala BKPSDM Kota Manado.';
                 }
             }
 
@@ -6833,14 +6839,14 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
-                ])
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
             ];
             $this->db->insert('t_cron_telegram', $cronTelegramVerifikator);
-        } else if($progress['current']['user_id_telegram'] != $userIdTelegramSender){ // nomor hp tidak sesuai
+        } else if($progress['current']['id_m_user_verifikasi'] != $userSender['id']){ // nomor hp tidak sesuai
             $replyToVerifikator = 'Mohon maaf, Anda tidak memiliki akses untuk melakukan verifikasi pada tahapan ini. Progress Cuti saat ini: "'.$progress['current']['keterangan'].'"';
             $cronTelegramVerifikator = [
                 'sendTo' => ($chat['user_id']),
@@ -6848,11 +6854,11 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
-                ])
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
             ];
             $this->db->insert('t_cron_telegram', $cronTelegramVerifikator);
         } else if($progress['current']['messageId'] != $chat['reply_to_message_id']){ // salah reply pesan
@@ -6863,11 +6869,11 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
-                ])
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
             ];
             $this->db->insert('t_cron_telegram', $cronTelegramVerifikator);
         } else if(!$progress){
@@ -6878,11 +6884,11 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
-                ])
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
             ];
             $this->db->insert('t_cron_telegram', $cronTelegramVerifikator);
         } else {
@@ -6900,13 +6906,13 @@ public function submitEditJabatan(){
                         'type' => 'text',
                         'data_post' => json_encode([
                             'chat_id' => $chat['user_id'],
-                            'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                            'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                             'reply_parameters' => [
                                 "message_id" => $resp['response']['messageId']
                             ]
-                        ])
+                        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                     ];
-                    $this->db->insert('t_cron_wa', $cronWaVerifikator);
+                    $this->db->insert('t_cron_telegram', $cronWaVerifikator);
                 } else {
                     $pada_tanggal = formatDateNamaBulan($resp['cuti']['tanggal_mulai']);
                     if($resp['cuti']['tanggal_mulai'] != $resp['cuti']['tanggal_akhir']){
@@ -6935,30 +6941,32 @@ public function submitEditJabatan(){
                                 'type' => 'text',
                                 'data_post' => json_encode([
                                     'chat_id' => $chat['user_id'],
-                                    'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
-                                ])
+                                    'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
+                                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                             ];
-                        }
-                    } else {
-                        $cronTelegramNextVerifikator = [
-                            'sendTo' => ($progress['next']['user_id_telegram']),
-                            'method' => 'sendMessage',
-                            'type' => 'text',
-                            'data_post' => json_encode([
-                                'chat_id' => $chat['user_id'],
-                                'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
-                            ])
-                        ];
-                    }
-                    if($cronTelegramNextVerifikator){
-                        if($cronTelegramNextVerifikator['sendTo'] == "USER_ID_TELEGRAM_KABAN"){ // hardcode user id telegram kaban
-                            if($dataCuti['skpd'] == 4018000){ // hanya pegawai bkpsdm
-                                $this->db->insert('t_cron_telegram', $cronTelegramNextVerifikator);
-                            }
-                        } else {
                             $this->db->insert('t_cron_telegram', $cronTelegramNextVerifikator);
                         }
                     }
+                    // else {
+                    //     $cronTelegramNextVerifikator = [
+                    //         'sendTo' => ($progress['next']['user_id_telegram']),
+                    //         'method' => 'sendMessage',
+                    //         'type' => 'text',
+                    //         'data_post' => json_encode([
+                    //             'chat_id' => $chat['user_id'],
+                    //             'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
+                    //         ])
+                    //     ];
+                    // }
+                    // if($cronTelegramNextVerifikator){
+                    //     if($cronTelegramNextVerifikator['sendTo'] == USER_ID_TELEGRAM_KABAN){ // hardcode user id telegram kaban
+                    //         if($dataCuti['skpd'] == 4018000){ // hanya pegawai bkpsdm
+                    //             $this->db->insert('t_cron_telegram', $cronTelegramNextVerifikator);
+                    //         }
+                    //     } else {
+                    //         $this->db->insert('t_cron_telegram', $cronTelegramNextVerifikator);
+                    //     }
+                    // }
 
                     // update t_pengajuan_cuti
                     if($progress['next']){
@@ -7155,8 +7163,8 @@ public function submitEditJabatan(){
                     'type' => 'text',
                     'data_post' => json_encode([
                         'chat_id' => $dataCuti['user_id'],
-                        'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
-                    ])
+                        'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
+                    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                 ];
                 $this->db->insert('t_cron_telegram', $cronTelegramPegawai);
             }
@@ -7170,11 +7178,11 @@ public function submitEditJabatan(){
                     'type' => 'text',
                     'data_post' => json_encode([
                         'chat_id' => $chat['user_id'],
-                        'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                        'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                         'reply_parameters' => [
                             'message_id' => $chat['message_id']
                         ]
-                    ])
+                    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                 ];
                 $this->db->insert('t_cron_telegram', $cronTelegramVerifikator);
             }
@@ -7250,7 +7258,7 @@ public function submitEditJabatan(){
     public function checkIfReplyCutiNew($chat){
         $cuti = null;
         $result = null;
-        $result['cuti'] = $this->db->select('a.*, c.handphone, c.gelar1, c.gelar2, c.nama, d.nm_cuti, a.tanggal_mulai, a.tanggal_akhir')
+        $result['cuti'] = $this->db->select('a.*, c.handphone, c.gelar1, c.gelar2, c.nama, d.nm_cuti, a.tanggal_mulai, a.tanggal_akhir, e.messageId')
                         ->from('t_pengajuan_cuti a')
                         ->join('m_user b', 'a.id_m_user = b.id')
                         ->join('db_pegawai.pegawai c', 'b.username = c.nipbaru_ws')
@@ -7883,7 +7891,10 @@ public function submitEditJabatan(){
                                     'type' => 'text',
                                     'method' => 'sendMessage',
                                     'sendTo' => $progressCuti[0]['user_id_telegram'],
-                                    'message' => $message.FOOTER_MESSAGE_CUTI,
+                                    'data_post' => json_encode([
+                                        'chat_id' => $progressCuti[0]['user_id_telegram'],
+                                        'text' => toTelegramHtml(trim($message.FOOTER_MESSAGE_CUTI))
+                                    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
                                     'table_state' => 't_progress_cuti',
                                     'id_state' => $last_id,
                                     'column_state' => 'messageId'

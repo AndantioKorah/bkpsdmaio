@@ -28,6 +28,12 @@
                         if($r['dari_tanggal'] != $r['sampai_tanggal']){
                             $tanggal_dokumen = formatDateNamaBulan($r['dari_tanggal']).' - '.formatDateNamaBulan($r['sampai_tanggal']);
                         }
+                        $explodeTanggalDari = explode("/", $r['dari_tanggal']);
+                        $explodeTanggalSampai = explode("/", $r['sampai_tanggal']);
+                        if(($explodeTanggalDari[2] == $explodeTanggalSampai[2]) && $explodeTanggalDari[1] == $explodeTanggalSampai[1]){
+                            $explodeNamaBulanDari = explode(" ", formatDateNamaBulan($r['dari_tanggal']));   
+                            $tanggal_dokumen = $explodeNamaBulanDari[0].' - '.formatDateNamaBulan($r['sampai_tanggal']);
+                        }
                     ?>
                     <td class="text-center"><?= $tanggal_dokumen ?></td>
                     <td class="text-center"><?= formatDateNamaBulanWT($r['created_date']) ?></td>

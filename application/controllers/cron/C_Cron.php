@@ -63,6 +63,21 @@ class C_Cron extends CI_Controller
         $this->general->logCron('cronSendReplyTelegram');
 	}
 
+    public function cronSendReplyTelegram(){
+        $this->telegram->cronSendReplyTelegram();
+        $this->general->logCron('cronSendReplyTelegram');
+    }
+
+    public function cronSetReplyTelegram(){
+        // $string = "*[PERMOHONAN CUTI]* \n\nSelamat siang";
+        // $js = json_encode([
+        //     'string' => $string
+        // ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        // dd(toTelegramHtml($js));
+        $this->telegram->cronSetReplyTelegram();
+        $this->general->logCron('cronSetReplyTelegram');
+    }
+
     public function cronCheckLiveChat(){
         $this->user->cronCheckLiveChat();
         $this->general->logCron('cronCheckLiveChat');

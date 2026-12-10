@@ -16949,52 +16949,55 @@ public function checkListIjazahCpns($id, $id_pegawai){
                     $hariKerja = countHariKerjaDateToDate($dataLayanan['tanggal_dispen_mulai'], $dataLayanan['tanggal_dispen_selesai']);
                     $filepath = 'assets/dokumen_pendukung_disiplin_kerja/'.$filehd;
 
-                    // if($hariKerja){
-                    //     $i = 0;
-                    //     foreach($hariKerja[3] as $h){
-                    //         $explode = explode("-", $h);
-                    //         $dokumen_pendukung[$i] = [
-                    //             'id_m_user' => $dataLayanan['id_m_user'],
-                    //             'id_m_jenis_disiplin_kerja' => 15,
-                    //             'tanggal' => $explode[2],
-                    //             'bulan' => $explode[1],
-                    //             'tahun' => $explode[0],
-                    //             'dokumen_pendukung' => json_encode($dok),
-                    //             'keterangan' => 'Dipensasi',
-                    //             'pengurangan' => 0,
-                    //             'status' => 2,
-                    //             'keterangan_verif' => '',
-                    //             'tanggal_verif' => date('Y-m-d H:i:s'),
-                    //             // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
-                    //             'id_m_user_verif' => $this->general_library->getId(),
-                    //             // 'flag_outside' => 1,
-                    //             'url_outside' => $filepath,
-                    //             // 'created_by' => $kepala_bkpsdm['id_m_user'],
-                    //             'created_by' => $this->general_library->getId()
-                    //             // 'random_string' => $data['random_string']
-                    //         ];
-                    //         $i++;
-                    //     }
-                    // }
-                    
-                    // if($dokumen_pendukung){
-                    //     $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
-                    // }
-
-
-
-
+                    if($dataLayanan['random_string']){
                     $dataUpdateHD["status"] = 3;
-                    // $dataUpdateHD["reference_id_dok"] = $id_insert_hd;
                     $this->db->where('id', $id_usul)
                     ->update('t_layanan', $dataUpdateHD);
 
                      $dataUpdateDok["dokumen_pendukung"] = json_encode($dok);
                      $dataUpdateDok["url_outside"] = $filepath;
-
                      $this->db->where('random_string', $dataLayanan['random_string'])
                     ->update('t_dokumen_pendukung', $dataUpdateDok);
+                    } else {
+                    $randomString = generateRandomString();
+                    if($hariKerja){
+                        $i = 0;
+                        foreach($hariKerja[3] as $h){
+                            $explode = explode("-", $h);
+                            $dokumen_pendukung[$i] = [
+                                'id_m_user' => $dataLayanan['id_m_user'],
+                                'id_m_jenis_disiplin_kerja' => 15,
+                                'tanggal' => $explode[2],
+                                'bulan' => $explode[1],
+                                'tahun' => $explode[0],
+                                'dokumen_pendukung' => json_encode($dok),
+                                'keterangan' => 'Dipensasi',
+                                'pengurangan' => 0,
+                                'status' => 2,
+                                'keterangan_verif' => '',
+                                'tanggal_verif' => date('Y-m-d H:i:s'),
+                                // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
+                                'id_m_user_verif' => $this->general_library->getId(),
+                                // 'flag_outside' => 1,
+                                'url_outside' => $filepath,
+                                // 'created_by' => $kepala_bkpsdm['id_m_user'],
+                                'created_by' => $this->general_library->getId(),
+                                'random_string' => $randomString
+                            ];
+                            $i++;
+                        }
+                    }
+                    
+                    if($dokumen_pendukung){
+                    $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                    $dataUpdateLayanan["status"] = 3;
+                    $dataUpdateLayanan["random_string"] = $randomString;
+                    $this->db->where('id', $id_usul)
+                    ->update('t_layanan', $dataUpdateLayanan);
+                    }
 
+                    }
+                    
 
                     $message = "Surat Dispensasi Anda telah tersimpan dan bisa didownload pada Aplikasi Siladen anda. Apabila terjadi kesalahan pada Dokumen ini,silahkan kirim pesan dinomor WA ini.\n\nStatus BKPSDM : *Selesai*\n\nTerima kasih.\n*BKPSDM Kota Manado*".FOOTER_MESSAGE_CUTI;
                     $url_file = "assets/dokumen_pendukung_disiplin_kerja/".$filehd;

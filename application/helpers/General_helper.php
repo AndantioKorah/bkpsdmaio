@@ -2206,3 +2206,35 @@ function AESDecrypt($encrypted_data, $publicKey = ""){
         $client['secret_key']
     );
 }
+
+function toTelegramHtml($text){
+    $text = (string) $text;
+
+    // 1. Simpan blok kode & kode inline dulu agar isinya tidak ikut diformat
+    $kode = [];
+    $text = preg_replace_callback('/```(?:[a-zA-Z0-9]+\n)?(.*?)```/s', function ($m) use (&$kode) {
+        $kode[] = '<pre>' . htmlspecialchars(trim($m[1], "\n"), ENT_NOQUOTES, 'UTF-8') . '</pre>';
+        return "\x00" . (count($kode) - 1) . "\x00";
+    }, $text);
+    $text = preg_replace_callback('/`([^`\n]+)`/', function ($m) use (&$kode) {
+        $kode[] = '<code>' . htmlspecialchars($m[1], ENT_NOQUOTES, 'UTF-8') . '</code>';
+        return "\x00" . (count($kode) - 1) . "\x00";
+    }, $text);
+
+    // 2. Escape karakter khusus HTML: < > &
+    $text = htmlspecialchars($text, ENT_NOQUOTES, 'UTF-8');
+
+    // 3. Ubah format gaya WhatsApp/Markdown ke tag HTML
+    //    Penanda hanya dianggap format jika tidak menempel di tengah kata,
+    //    jadi "random_string" atau "user_id_123" tidak berubah jadi miring.
+    $text = preg_replace('/(?<![\w*])\*(?=\S)([^*\n]*?\S)\*(?![\w*])/u', '<b>$1</b>', $text);
+    $text = preg_replace('/(?<![\w])_(?=\S)([^_\n]*?\S)_(?![\w])/u', '<i>$1</i>', $text);
+    $text = preg_replace('/(?<![\w~])~(?=\S)([^~\n]*?\S)~(?![\w~])/u', '<s>$1</s>', $text);
+
+    // 4. Kembalikan kode yang tadi disimpan
+    $text = preg_replace_callback('/\x00(\d+)\x00/', function ($m) use ($kode) {
+        return $kode[(int) $m[1]];
+    }, $text);
+
+    return $text;
+}

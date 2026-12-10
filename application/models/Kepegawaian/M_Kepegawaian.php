@@ -6833,7 +6833,7 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
@@ -6848,7 +6848,7 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
@@ -6863,7 +6863,7 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
@@ -6878,7 +6878,7 @@ public function submitEditJabatan(){
                 'type' => 'text',
                 'data_post' => json_encode([
                     'chat_id' => $chat['user_id'],
-                    'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                    'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                     'reply_parameters' => [
                         "message_id" => $resp['response']['messageId']
                     ]
@@ -6900,7 +6900,7 @@ public function submitEditJabatan(){
                         'type' => 'text',
                         'data_post' => json_encode([
                             'chat_id' => $chat['user_id'],
-                            'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                            'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                             'reply_parameters' => [
                                 "message_id" => $resp['response']['messageId']
                             ]
@@ -6935,7 +6935,7 @@ public function submitEditJabatan(){
                                 'type' => 'text',
                                 'data_post' => json_encode([
                                     'chat_id' => $chat['user_id'],
-                                    'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
+                                    'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
                                 ])
                             ];
                         }
@@ -6946,7 +6946,7 @@ public function submitEditJabatan(){
                             'type' => 'text',
                             'data_post' => json_encode([
                                 'chat_id' => $chat['user_id'],
-                                'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
+                                'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
                             ])
                         ];
                     }
@@ -7155,7 +7155,7 @@ public function submitEditJabatan(){
                     'type' => 'text',
                     'data_post' => json_encode([
                         'chat_id' => $dataCuti['user_id'],
-                        'text' => trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI),
+                        'text' => toTelegramHtml(trim($replyToNextVerifikator.FOOTER_MESSAGE_CUTI)),
                     ])
                 ];
                 $this->db->insert('t_cron_telegram', $cronTelegramPegawai);
@@ -7170,7 +7170,7 @@ public function submitEditJabatan(){
                     'type' => 'text',
                     'data_post' => json_encode([
                         'chat_id' => $chat['user_id'],
-                        'text' => trim($replyToVerifikator.FOOTER_MESSAGE_CUTI),
+                        'text' => toTelegramHtml(trim($replyToVerifikator.FOOTER_MESSAGE_CUTI)),
                         'reply_parameters' => [
                             'message_id' => $chat['message_id']
                         ]
@@ -7883,7 +7883,10 @@ public function submitEditJabatan(){
                                     'type' => 'text',
                                     'method' => 'sendMessage',
                                     'sendTo' => $progressCuti[0]['user_id_telegram'],
-                                    'message' => $message.FOOTER_MESSAGE_CUTI,
+                                    'data_post' => json_encode([
+                                        'chat_id' => $progressCuti[0]['user_id_telegram'],
+                                        'text' => toTelegramHtml(trim($message.FOOTER_MESSAGE_CUTI))
+                                    ]),
                                     'table_state' => 't_progress_cuti',
                                     'id_state' => $last_id,
                                     'column_state' => 'messageId'

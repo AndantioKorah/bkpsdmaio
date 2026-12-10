@@ -163,7 +163,7 @@
                         if($user){
                             $reply = "Selamat ".greeting().", ".getNamaPegawaiFull($user). "\nSelamat datang di SILADEN, Official Telegram Bot BKPSDM Kota Manado.";
                         } else {
-                            $reply = "Selamat ".greeting().", ".$d['sender_name'].". Akun Telegram Anda belum terintegrasi dengan akun SILADEN. Silahkan ikuti langkah-langkah berikut untuk mengintegrasikan akun SILADEN dan akun Telegram Anda.\n\n1. Login ke dalam Akun SILADEN,\n2. Klik menu Profile yang ada di samping kiri,\n3. Klik tab Data Pribadi,\n4. Klik tombol yang ada pada data Telegram,\n5. Masukkan kode ".$d['user_id']." pada kolom Input Kode Integrasi,\n6.Klik simpan.";
+                            $reply = "Selamat ".greeting().", ".preg_replace('/[^A-Za-z0-9\-]/', '', $d['sender_name']).". Akun Telegram Anda belum terintegrasi dengan akun SILADEN. Silahkan ikuti langkah-langkah berikut untuk mengintegrasikan akun SILADEN dan akun Telegram Anda.\n\n1. Login ke dalam Akun SILADEN,\n2. Klik menu Profile yang ada di samping kiri,\n3. Klik tab Data Pribadi,\n4. Klik tombol yang ada pada data Telegram,\n5. Masukkan kode ".$d['user_id']." pada kolom Input Kode Integrasi,\n6.Klik simpan.";
                         }
                     } else if($d['reply_to_message_id'] != null && $d['table_state'] == 't_progress_cuti'){ // cek jika reply untuk cuti
                         // $dataCuti = $this->db->select('b.*, c.nm_cuti')
@@ -285,7 +285,7 @@
                             'sendTo' => $d['user_id'],
                             'method' => 'sendMessage',
                             'data_post' => json_encode([
-                                'text' => $reply,
+                                'text' => toTelegramHtml($repl),
                                 'chat_id' => $d['user_id']
                             ]),
                         ]);

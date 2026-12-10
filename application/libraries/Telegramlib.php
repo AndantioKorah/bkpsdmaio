@@ -87,11 +87,13 @@ class Telegramlib extends CI_Model{
     if(in_array($method_telegram, $listMethodForDataPost)){
       $dataPost = null;
       if(isset($data['message']) && $method_telegram == "sendMessage"){
-        $dataPost['chat_id'] = $send_to;
-        $dataPost['text'] = $data['message'];
+        $dataPost['chat_id'] = ($send_to);
+        $dataPost['text'] = ($data['message']);
+        $dataPost['parse_mode'] = "HTML";
       } else {
         $dataPost = json_decode($data, true);
-        $dataPost['parse_mode'] = "markdown";
+        $dataPost['text'] = [$dataPost['text']];
+        $dataPost['parse_mode'] = "HTML";
       }
 
       curl_setopt($session, CURLOPT_POST, true);

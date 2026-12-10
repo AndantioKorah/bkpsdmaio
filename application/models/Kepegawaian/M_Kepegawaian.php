@@ -14577,10 +14577,23 @@ public function getFileForVerifLayanan()
       
         $this->db->trans_begin();
         $id_usul = $datapost['id_batal'];
+
+         $dataPengajuan = $this->db->select('*')
+                ->from('t_layanan a')
+                ->where('a.id', $id_usul)
+                ->get()->result_array();
+
         $data["status"] = 0; 
         $data["keterangan"] = "";
         $this->db->where('id', $id_usul)
                 ->update('t_layanan', $data);
+
+
+        
+        $dataDP["flag_active"] = 0;
+        $this->db->where('random_string', $dataPengajuan[0]['random_string'])
+                 ->where('id_m_jenis_disiplin_kerja', 15)
+                ->update('t_dokumen_pendukung', $dataDP);
 
         if($this->db->trans_status() == FALSE){
             $this->db->trans_rollback();

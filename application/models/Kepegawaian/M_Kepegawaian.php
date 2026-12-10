@@ -12880,12 +12880,14 @@ public function getDataDokPendukung($id_user,$tanggal_mulai){
     $date = new DateTime($dateString);
     $tanggal = $date->format('j');
     $bulan = $date->format('n'); 
+    $tahun = $date->format('Y'); 
 
     $this->db->select('*')
             ->from('t_dokumen_pendukung a')
             ->where('a.flag_active', 1)
             ->where('a.tanggal', $tanggal)
             ->where('a.bulan', $bulan)
+            ->where('a.tahun', $tahun)
             ->where('a.id_m_user', $id_user)
             ->where('a.flag_active', 1);
     return $this->db->get()->result_array();
@@ -13918,18 +13920,19 @@ public function getFileForVerifLayanan()
 
     public function submitVerifikasiPengajuanLayanan(){
         $res['code'] = 0;
-        $res['message'] = 'ok';
+        $res['message'] = 'Pengajuan dispensasi ditolak';
         $res['data'] = null;
-    
+
         $datapost = $this->input->post();
         $this->db->trans_begin();
-       
-          
+         
+        $randomString = generateRandomString();
+
         $id_pengajuan = $datapost['id_pengajuan'];
         $data["status"] = $datapost["status"];
         $data["keterangan"] = $datapost['keterangan'];
         $data["id_m_user_verif"] = $this->general_library->getId();
-
+        $data["random_string"] = $randomString;
        
         $this->db->where('id', $id_pengajuan)
                 ->update('t_layanan', $data);
@@ -13940,6 +13943,8 @@ public function getFileForVerifLayanan()
                 ->join('t_layanan c', 'a.id = c.id_m_user')
                 ->where('c.id', $id_pengajuan)
                 ->get()->result_array();
+        
+        
 
         if($dataPengajuan[0]['status'] == 1){
             $status = "ACC";
@@ -14079,6 +14084,249 @@ public function getFileForVerifLayanan()
                     'created_by' => $this->general_library->getId()
                 ];
         $this->db->insert('t_notifikasi', $notifikasi);
+
+        if($dataPengajuan[0]['id_m_layanan'] == 39 && $dataPengajuan[0]['status'] == 1){
+
+        $data['jenis_disiplin'] = "15;Dispensasi;0;5;0";
+        $tgl = date('m/d/Y', strtotime($dataPengajuan[0]['tanggal_dispen_mulai']))." - ".date('m/d/Y', strtotime($dataPengajuan[0]['tanggal_dispen_selesai']));
+        $jenis_disiplin = explode(';', $data['jenis_disiplin']);
+        $tanggal = explodeRangeDateNew($tgl);
+        $tanggal_akhir = $tanggal[1];
+
+
+
+        $list_tanggal = getDateBetweenDates($tanggal[0], $tanggal[1]);
+        $list_hari_kerja = null;
+        $list_pegawai[] = $dataPengajuan[0]['id_user'];
+          $list_hari_kerja = countHariKerjaDateToDate($tanggal[0], $tanggal[1]);
+        $explode_tanggal_awal = explode('-', $tanggal[0]);
+        $explode_tanggal_akhir = explode('-', $tanggal[1]);
+
+         $list_nama_pegawai = $this->db->select('*')
+                                    ->from('m_user')
+                                    ->where_in('id', $list_pegawai)
+                                    ->where('flag_active', 1)
+                                    ->get()->result_array();
+        $data['pegawai'] = $list_nama_pegawai;                          
+
+         $exist = $this->db->select('*')
+                        ->from('t_dokumen_pendukung')
+                        ->where_in('id_m_user', $list_pegawai)
+                        ->where('tahun >=', $explode_tanggal_awal[0])
+                        ->where('tahun <=', $explode_tanggal_akhir[0])
+                        ->where('bulan >=', $explode_tanggal_awal[1])
+                        ->where('bulan <=', $explode_tanggal_akhir[1])
+                        ->where('status !=', 3)
+                        ->where('flag_active', 1)
+                        ->get()->result_array();
+         if($exist){
+            foreach($exist as $e){
+                $tanggal = $e['tanggal'] >= 10 ? $e['tanggal'] : '0'.$e['tanggal'];
+                $bulan = $e['bulan'] >= 10 ? $e['bulan'] : '0'.$e['bulan'];
+                $list_exist[$e['id_m_user'].$tanggal.$bulan.$e['tahun']] = $e;
+            }
+        }
+
+        foreach($data['pegawai'] as $d){
+            $disiplin = explode(';', $data['jenis_disiplin']);
+            $listTanggalInput = $list_hari_kerja[3];
+            if($this->general_library->isProgrammer() || $this->general_library->getBidangUser() == ID_BIDANG_PEKIN){
+                // jika admin bisa input di hari libur
+                $listTanggalInput = $list_hari_kerja[2];
+            }
+            
+            if(!$listTanggalInput){
+                $this->db->trans_rollback();
+                $res['code'] = 1;
+                $res['message'] = 'Tanggal yang dipilih tidak ada tanggal hari kerja';
+                $res['data'] = null;
+                return $res;
+            }
+
+            if($disiplin[0] != 19 && $disiplin[0] != 20){ // jika bukan TLS dan TLP, cek ST Event
+                $stEvent = $this->db->select('a.*, c.judul, c.tgl')
+                                ->from('t_pegawai_event_detail a')
+                                ->join('t_pegawai_event b', 'a.id_t_pegawai_event = b.id')
+                                ->join('db_sip.event c', 'b.id_event = c.id')
+                                ->where_in('c.tgl', $listTanggalInput)
+                                ->where('a.flag_active', 1)
+                                ->where('b.flag_active', 1)
+                                ->where('c.flag_active', 1)
+                                ->where('a.id_m_user', $d['id'])
+                                ->get()->row_array();
+
+                
+            }
+
+            
+            // foreach($list_tanggal as $l){
+            foreach($listTanggalInput as $l){
+                $explTanggal = explode("-", $l);
+                // $list_hari_kerja[$explTanggal[0].$explTanggal[1]] = 
+                if($disiplin[0] == 2){ // jika izin, masuk sini
+                    // if($this->general_library->isProgrammer()){
+                        $paramExistIzin = $d['id'].$explTanggal[0].$explTanggal[1]; // buat key id.tahun.bulan untuk cek akumulasi izin
+                        $existIzin = null;
+                        if(isset($existIzin[$paramExistIzin])){
+
+                        } else {
+                            // cari data izin di bulan tersebut untuk setiap pegawai
+                            $existIzin[$paramExistIzin] = $this->db->select('*')
+                                                                    ->from('t_dokumen_pendukung')
+                                                                    ->where('status !=', 3)
+                                                                    ->where('id_m_user', $d['id'])
+                                                                    ->where('bulan', intval($explTanggal[1]))
+                                                                    ->where('tahun', intval($explTanggal[0]))
+                                                                    ->where('id_m_jenis_disiplin_kerja', $disiplin[0])
+                                                                    ->where('flag_active', 1)
+                                                                    ->get()->result_array();
+                        }
+                        // dd($count_hari_kerja_bulan);
+                        if(isset($count_hari_kerja_bulan[$explTanggal[0].$explTanggal[1]])){
+                            // dd(count($count_hari_kerja_bulan[$explTanggal[0].$explTanggal[1]]).'  '.count($existIzin[$paramExistIzin]));
+                            $total_ijin = count($existIzin[$paramExistIzin]) 
+                                            + count($count_hari_kerja_bulan[$explTanggal[0].$explTanggal[1]]);
+                            // dd($total_ijin);
+                            if($total_ijin > 3){
+                                $res['code'] = 1;
+                                $res['message'] = 'Gagal mengisi Dokumen Pendukung Presensi. Akumulasi Izin untuk pegawai atas nama '.$d['nama'].' telah melebihi batas maksimal 3 kali dalam bulan yang sama.';
+                                return $res;  
+                            }
+                        }
+                    // }
+                } else if($disiplin[0] == 19){ //jika TLP (Tugas Luar Pagi)
+                    $flagTolakTlp = 0;
+                    if(isset($presensiPegawai[$d['id'].';'.$l])){
+                        $flagTolakTlp = 1;
+                    } else {
+                        $dataPresensi = $this->db->select('*')
+                                            ->from('db_sip.absen')
+                                            ->where('user_id', $d['id'])
+                                            ->where_in('tgl', $list_hari_kerja[3])
+                                            ->get()->result_array();
+                        if($dataPresensi){
+                            $flagTolakTlp = 1;
+                            // foreach($dataPresensi as $dp){
+                            //     $presensiPegawai[$d['id'].';'.$l] = $dp;
+                            // }
+                        }
+                    }
+
+                    if($l <= '2025-05-01'){
+                        $flagTolakTlp = 0;
+                    }
+
+                    if($flagTolakTlp == 1){
+                        $this->db->trans_rollback();
+                        $res['code'] = 1;
+                        $res['message'] = 'Tidak dapat menginput Tugas Luar Pagi karena pegawai atas nama '.$d['nama'].' telah melakukan presensi. Dokumen TLP hanya dapat diupload saat pegawai yang bersangkutan belum melakukan presensi.';
+                        $res['data'] = null;
+                        return $res;   
+                    }
+                }
+
+                $flagContInput = 1;
+                if(getNamaHari($l) == 'Sabtu' || getNamaHari($l) == 'Minggu'){
+                    $flagContInput = 0;
+                }
+
+                if($flagContInput == 0){
+                    if($this->general_library->isProgrammer() || $this->general_library->getBidangUser() == ID_BIDANG_PEKIN){
+                        $flagContInput = 1;
+                    }
+                }
+                
+                if($flagContInput == 1){
+                    $date = explode('-', $l);
+                    // dd($list_exist[$d['id'].$date[2].$date[1].$date[0]]);
+                    if(isset($list_exist[$d['id'].$date[2].$date[1].$date[0]]) // jika ada dokumen pendukung pada tanggal tersebut
+                    ){  
+                        $tolak = 1;
+                        if($list_exist[$d['id'].$date[2].$date[1].$date[0]]['id_m_jenis_disiplin_kerja'] == 5 ||
+                        $list_exist[$d['id'].$date[2].$date[1].$date[0]]['id_m_jenis_disiplin_kerja'] == 6){ // jika sidak atau kenegaraan, hanya TLP dan TLS yang diterima
+                            if($disiplin[0] != 19 && $disiplin[0] != 20){
+                                $tolak = 1;
+                            } else {
+                                $tolak = 0;
+                            }
+                        } else {
+                            $tolak = 1;
+                        }
+
+                        if($list_exist[$d['id'].$date[2].$date[1].$date[0]]['id_m_jenis_disiplin_kerja'] == 19 ||
+                        $list_exist[$d['id'].$date[2].$date[1].$date[0]]['id_m_jenis_disiplin_kerja'] == 20){ // jika TLP atau TLS, hanya sidak dan kenegaraan yang diterima
+                            if($disiplin[0] != 5 && $disiplin[0] != 6){
+                                $tolak = 1;
+                            } else {
+                                $tolak = 0;
+                            }
+                        } else {
+                            $tolak = 1;
+                        }
+                        
+                        // if($this->general_library->getId() == 16){
+                        //     dd($tolak);
+                        // }
+
+                        if($tolak == 1){
+                            $this->db->trans_rollback();
+                            $res['code'] = 0;
+                            $res['message'] = 'Gagal melakukan verifikasi. Pegawai atas nama '.$d['nama'].' memiliki Dokumen Pendukung Presensi pada tanggal yang sama yaitu '.$date[2].'-'.$date[1].'-'.$date[0];
+                            $res['data'] = null;
+                            return $res;                        
+                        }
+                    }
+                    
+
+
+                   
+                }
+            }
+        }
+
+      
+
+          //upload di dokumen pendukung
+                    $dokumen_pendukung = null;
+                    $hariKerja = countHariKerjaDateToDate($dataPengajuan[0]['tanggal_dispen_mulai'], $dataPengajuan[0]['tanggal_dispen_selesai']);
+                    // $filepath = 'assets/dokumen_pendukung_disiplin_kerja/'.$filehd;
+                    if($hariKerja){
+                        $i = 0;
+                        foreach($hariKerja[3] as $h){
+                            $explode = explode("-", $h);
+                            $dokumen_pendukung[$i] = [
+                                'id_m_user' => $dataPengajuan[0]['id_m_user'],
+                                'id_m_jenis_disiplin_kerja' => 15,
+                                'tanggal' => $explode[2],
+                                'bulan' => $explode[1],
+                                'tahun' => $explode[0],
+                                // 'dokumen_pendukung' => json_encode($dok),
+                                'keterangan' => 'Dipensasi',
+                                'pengurangan' => 0,
+                                'status' => 2,
+                                'keterangan_verif' => '',
+                                'tanggal_verif' => date('Y-m-d H:i:s'),
+                                // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
+                                'id_m_user_verif' => $this->general_library->getId(),
+                                // 'flag_outside' => 1,
+                                // 'url_outside' => $filepath,
+                                // 'created_by' => $kepala_bkpsdm['id_m_user'],
+                                'created_by' => $this->general_library->getId(),
+                                'random_string' => $randomString
+                            ];
+                            $i++;
+                        }
+                    }
+                    
+                    if($dokumen_pendukung){
+                        $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                        $res['code'] = 1;
+                        $res['message'] = 'Berhasil verfikasi data';
+                        $res['data'] = null;
+                    }
+        }
+
+
 
         if($this->db->trans_status() == FALSE){
             $this->db->trans_rollback();
@@ -14345,10 +14593,23 @@ public function getFileForVerifLayanan()
       
         $this->db->trans_begin();
         $id_usul = $datapost['id_batal'];
+
+         $dataPengajuan = $this->db->select('*')
+                ->from('t_layanan a')
+                ->where('a.id', $id_usul)
+                ->get()->result_array();
+
         $data["status"] = 0; 
         $data["keterangan"] = "";
         $this->db->where('id', $id_usul)
                 ->update('t_layanan', $data);
+
+
+        
+        $dataDP["flag_active"] = 0;
+        $this->db->where('random_string', $dataPengajuan[0]['random_string'])
+                 ->where('id_m_jenis_disiplin_kerja', 15)
+                ->update('t_dokumen_pendukung', $dataDP);
 
         if($this->db->trans_status() == FALSE){
             $this->db->trans_rollback();
@@ -14958,8 +15219,7 @@ public function getFileForVerifLayanan()
                                     ->where('tanggal',  $explode[2])
                                     ->where('bulan', $explode[1])
                                     ->where('tahun', $explode[0])
-                            ->update('t_dokumen_pendukung', ['flag_active' => 0, 'updated_by' => $this->general_library->getId() ? $this->general_library->getId() : 0]);
-
+                            ->update('t_dokumen_pendukung', ['dokumen_pendukung' => null, 'url_outside' => null, 'updated_by' => $this->general_library->getId() ? $this->general_library->getId() : 0]);
                             $i++;
                         }
                     }
@@ -16085,6 +16345,8 @@ public function getFileForVerifLayanan()
         $target_dir	= './dokumen_layanan/tugasbelajar';
         } else if($id_m_layanan == 28){
         $target_dir	= './dokumen_layanan/mutasi_pindah_masuk';
+        } else if($id_m_layanan == 39){
+        $target_dir	= './dokumen_layanan/dispensasi';
         }
 
         
@@ -16094,7 +16356,13 @@ public function getFileForVerifLayanan()
         $this->db->trans_begin();
     
             $random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
-            $filename = "surat_pernyataan_tidak_hd"."_$random_number".".pdf";
+            if($id_m_layanan == 39){
+             $filename = "surat_kegiatan_dispensasi"."_$random_number".".pdf";
+             } else {
+             $filename = "surat_pernyataan_tidak_hd"."_$random_number".".pdf";
+             }
+            
+            
             
             $config['upload_path']          = $target_dir;
             $config['allowed_types']        = 'pdf';
@@ -16680,37 +16948,38 @@ public function checkListIjazahCpns($id, $id_pegawai){
                     $dokumen_pendukung = null;
                     $hariKerja = countHariKerjaDateToDate($dataLayanan['tanggal_dispen_mulai'], $dataLayanan['tanggal_dispen_selesai']);
                     $filepath = 'assets/dokumen_pendukung_disiplin_kerja/'.$filehd;
-                    if($hariKerja){
-                        $i = 0;
-                        foreach($hariKerja[3] as $h){
-                            $explode = explode("-", $h);
-                            $dokumen_pendukung[$i] = [
-                                'id_m_user' => $dataLayanan['id_m_user'],
-                                'id_m_jenis_disiplin_kerja' => 15,
-                                'tanggal' => $explode[2],
-                                'bulan' => $explode[1],
-                                'tahun' => $explode[0],
-                                'dokumen_pendukung' => json_encode($dok),
-                                'keterangan' => 'Dipensasi',
-                                'pengurangan' => 0,
-                                'status' => 2,
-                                'keterangan_verif' => '',
-                                'tanggal_verif' => date('Y-m-d H:i:s'),
-                                // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
-                                'id_m_user_verif' => $this->general_library->getId(),
-                                // 'flag_outside' => 1,
-                                'url_outside' => $filepath,
-                                // 'created_by' => $kepala_bkpsdm['id_m_user'],
-                                'created_by' => $this->general_library->getId()
-                                // 'random_string' => $data['random_string']
-                            ];
-                            $i++;
-                        }
-                    }
+
+                    // if($hariKerja){
+                    //     $i = 0;
+                    //     foreach($hariKerja[3] as $h){
+                    //         $explode = explode("-", $h);
+                    //         $dokumen_pendukung[$i] = [
+                    //             'id_m_user' => $dataLayanan['id_m_user'],
+                    //             'id_m_jenis_disiplin_kerja' => 15,
+                    //             'tanggal' => $explode[2],
+                    //             'bulan' => $explode[1],
+                    //             'tahun' => $explode[0],
+                    //             'dokumen_pendukung' => json_encode($dok),
+                    //             'keterangan' => 'Dipensasi',
+                    //             'pengurangan' => 0,
+                    //             'status' => 2,
+                    //             'keterangan_verif' => '',
+                    //             'tanggal_verif' => date('Y-m-d H:i:s'),
+                    //             // 'id_m_user_verif' => $kepala_bkpsdm['id_m_user'],
+                    //             'id_m_user_verif' => $this->general_library->getId(),
+                    //             // 'flag_outside' => 1,
+                    //             'url_outside' => $filepath,
+                    //             // 'created_by' => $kepala_bkpsdm['id_m_user'],
+                    //             'created_by' => $this->general_library->getId()
+                    //             // 'random_string' => $data['random_string']
+                    //         ];
+                    //         $i++;
+                    //     }
+                    // }
                     
-                    if($dokumen_pendukung){
-                        $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
-                    }
+                    // if($dokumen_pendukung){
+                    //     $this->db->insert_batch('t_dokumen_pendukung', $dokumen_pendukung);
+                    // }
 
 
 
@@ -16719,6 +16988,14 @@ public function checkListIjazahCpns($id, $id_pegawai){
                     // $dataUpdateHD["reference_id_dok"] = $id_insert_hd;
                     $this->db->where('id', $id_usul)
                     ->update('t_layanan', $dataUpdateHD);
+
+                     $dataUpdateDok["dokumen_pendukung"] = json_encode($dok);
+                     $dataUpdateDok["url_outside"] = $filepath;
+
+                     $this->db->where('random_string', $dataLayanan['random_string'])
+                    ->update('t_dokumen_pendukung', $dataUpdateDok);
+
+
                     $message = "Surat Dispensasi Anda telah tersimpan dan bisa didownload pada Aplikasi Siladen anda. Apabila terjadi kesalahan pada Dokumen ini,silahkan kirim pesan dinomor WA ini.\n\nStatus BKPSDM : *Selesai*\n\nTerima kasih.\n*BKPSDM Kota Manado*".FOOTER_MESSAGE_CUTI;
                     $url_file = "assets/dokumen_pendukung_disiplin_kerja/".$filehd;
                     //     $cronWa = [

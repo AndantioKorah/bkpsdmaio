@@ -3146,7 +3146,6 @@ class C_Kepegawaian extends CI_Controller
 			render('kepegawaian/layanan/V_VerifikasiLayananSatyalancanaDetail.php', '', '', $data);
 		}  else if($layanan == 39){
 		    $data['dok_pendukung'] = $this->kepegawaian->getDataDokPendukung($data['result'][0]['id_m_user'],$data['result'][0]['tanggal_dispen_mulai']);
-			// dd($data['dok_pendukung']);
 			$data['kegiatan'] = $this->kepegawaian->getKegiatanDispensasi();
 			render('kepegawaian/layanan/V_VerifikasiLayananDispensasiDetail.php', '', '', $data);
 		} else if($layanan == 40){

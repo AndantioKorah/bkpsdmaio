@@ -695,8 +695,9 @@ function ajukanKembali(id){
                                if(id_layanan == 23){
                                 loadListRiwayatSuratPidana()
                                }
-
-                                
+                               if(id_layanan == 36 || id_layanan == 37 || id_layanan == 38){
+                                loadListRiwayatSatyalancana()
+                               }
 
                                
                            }, error: function(e){

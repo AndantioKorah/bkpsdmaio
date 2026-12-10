@@ -806,7 +806,7 @@ function openPresensiTab(){
             },
                 success: function(data){
                   successtoast('Berhasil batal verifikasi ')
-                  // location.reload()
+                  location.reload()
                   // $('#btn_tolak_verifikasi').hide()
                   //$('#btn_upload_sk').hide()
                   //$('#btn_verifikasi').show()

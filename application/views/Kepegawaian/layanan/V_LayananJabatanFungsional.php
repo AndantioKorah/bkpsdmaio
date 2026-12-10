@@ -1111,11 +1111,10 @@ async function checkPath(url) {
 
     $("#pdf_surat_pengantar").change(function (e) {
 
-    // var extension = pdf_surat_pengantar.value.split('.')[1];
     var doc = pdf_surat_pengantar.value.split('.')
     var extension = doc[doc.length - 1]
     var fileSize = this.files[0].size/1024;
-    var MaxSize = 1024;
+    var MaxSize = 2048;
 
     if (extension != "pdf"){
       errortoast("Harus File PDF")
@@ -1123,7 +1122,27 @@ async function checkPath(url) {
     }
 
     if (fileSize > MaxSize ){
-      errortoast("Maksimal Ukuran File 1 MB")
+      errortoast("Maksimal Ukuran File 2 MB")
+      $(this).val('');
+    }
+
+
+    });
+
+    $("#pdf_surat_hd").change(function (e) {
+
+    var doc = pdf_surat_hd.value.split('.')
+    var extension = doc[doc.length - 1]
+    var fileSize = this.files[0].size/1024;
+    var MaxSize = 2048;
+
+    if (extension != "pdf"){
+      errortoast("Harus File PDF")
+      $(this).val('');
+    }
+
+    if (fileSize > MaxSize ){
+      errortoast("Maksimal Ukuran File 2 MB")
       $(this).val('');
     }
 

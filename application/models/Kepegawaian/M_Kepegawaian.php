@@ -7946,6 +7946,22 @@ public function submitEditJabatan(){
 
             if($newProgress){
                 $this->db->insert_batch('t_progress_cuti', $newProgress);
+
+                // cari progress urutan 1 untuk update id_t_progress_cuti di t_pengajuan_cuti
+                $newProgressFirst = $this->db->select('*')
+                                            ->from('t_progress_cuti')
+                                            ->where('id_t_pengajuan_cuti', $dataCuti['id'])
+                                            ->where('flag_active', 1)
+                                            ->where('urutan', 1)
+                                            ->get()->row_array();
+                if($newProgressFirst){
+                    $this->db->where('id', $dataCuti['id'])
+                            ->update('t_pengajuan_cuti', [
+                                'id_t_progress_cuti' => $newProgressFirst['id'],
+                                'updated_by' => $this->general_library->getId()
+                            ]);
+                }
+
                 echo "done";
                 // dd($newProgress);
             }

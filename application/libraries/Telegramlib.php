@@ -92,10 +92,9 @@ class Telegramlib extends CI_Model{
         $dataPost['parse_mode'] = "HTML";
       } else {
         $dataPost = json_decode($data, true);
-        $dataPost['text'] = [$dataPost['text']];
+        $dataPost['text'] = $dataPost['text'];
         $dataPost['parse_mode'] = "HTML";
       }
-
       curl_setopt($session, CURLOPT_POST, true);
       curl_setopt($session, CURLOPT_POSTFIELDS, json_encode($dataPost));
     }

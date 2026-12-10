@@ -175,7 +175,6 @@
                         //                     ->get()->row_array();
 
                         $dataCuti = $this->kepegawaian->checkIfReplyCutiNew($d);
-                        // dd($dataCuti);
                         if($dataCuti){
                             $explodeText = explode(" ", $d['text']);
                             $keterangan = "";
@@ -285,7 +284,7 @@
                             'sendTo' => $d['user_id'],
                             'method' => 'sendMessage',
                             'data_post' => json_encode([
-                                'text' => toTelegramHtml($repl),
+                                'text' => toTelegramHtml($reply),
                                 'chat_id' => $d['user_id']
                             ]),
                         ]);

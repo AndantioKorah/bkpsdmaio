@@ -10302,7 +10302,7 @@ public function submitEditJabatan(){
 
         $data = $this->db->select('a.*, b.nomor_surat, b.counter, d.*, c.url, c.url_done, c.flag_done as flag_done_detail, c.flag_status,
                             c.id as id_t_usul_ds_detail, d.id as id_t_pengajuan_cuti, f.nipbaru_ws, g.id as id_t_request_ds, f.id_peg, h.nm_cuti,
-                            g.flag_selected, a.id as id_t_usul_ds, f.gelar1, f.nama, f.gelar2, f.handphone')
+                            g.flag_selected, a.id as id_t_usul_ds, f.gelar1, f.nama, f.gelar2, f.handphone, e.user_id_telegram')
                             ->from('t_usul_ds a')
                             ->join('t_nomor_surat b', 'a.id_t_nomor_surat = b.id', 'left')
                             ->join('t_usul_ds_detail c', 'a.id = c.id_t_usul_ds')
@@ -10502,17 +10502,33 @@ public function submitEditJabatan(){
                             ]);
 
                     //send WA dokumen ke pegawai
-                    $caption = "*[SK PENGAJUAN ".strtoupper($data["nm_cuti"])." - ".$data['random_string']."]*\n\n"."Selamat ".greeting().", Yth. ".getNamaPegawaiFull($data).",\nBerikut kami lampirkan SK ".$data["nm_cuti"]." Anda. Terima kasih.".FOOTER_MESSAGE_CUTI;
-                    $cronWa = [
-                        'sendTo' => convertPhoneNumber($data['handphone']),
-                        'message' => $caption,
-                        'filename' => $filename,
-                        'fileurl' => $filepath,
-                        'type' => 'document',
-                        'jenis_layanan' => 'Cuti'
-                    ];
-                    $this->db->insert('t_cron_wa', $cronWa);
+                    // $caption = "*[SK PENGAJUAN ".strtoupper($data["nm_cuti"])." - ".$data['random_string']."]*\n\n"."Selamat ".greeting().", Yth. ".getNamaPegawaiFull($data).",\nBerikut kami lampirkan SK ".$data["nm_cuti"]." Anda. Terima kasih.".FOOTER_MESSAGE_CUTI;
+                    // $cronWa = [
+                    //     'sendTo' => convertPhoneNumber($data['handphone']),
+                    //     'message' => $caption,
+                    //     'filename' => $filename,
+                    //     'fileurl' => $filepath,
+                    //     'type' => 'document',
+                    //     'jenis_layanan' => 'Cuti'
+                    // ];
+                    // $this->db->insert('t_cron_wa', $cronWa);
 
+                    // send telegram jika user_id_telegram != null
+                    if($data['user_id_telegram']){
+                        $caption = "*[SK PENGAJUAN ".strtoupper($data["nm_cuti"])." - ".$data['random_string']."]*\n\n"."Selamat ".greeting().", Yth. ".getNamaPegawaiFull($data).",\nBerikut kami lampirkan SK ".$data["nm_cuti"]." Anda. Terima kasih.".FOOTER_MESSAGE_CUTI;
+                        $this->db->insert('t_cron_telegram', [
+                            'sendTo' => ($data['user_id_telegram']),
+                            'method' => 'sendDocument',
+                            'type' => 'file',
+                            'data_post' => json_encode([
+                                'chat_id' => $data['user_id_telegram'],
+                                'caption' => toTelegramHtml(trim($caption)),
+                                'document' => $filepath
+                            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+                        ]);
+                    }
+
+                    
                 } else {
                     $rs['code'] = 1;
                     $rs['message'] = 'Gagal upload file';

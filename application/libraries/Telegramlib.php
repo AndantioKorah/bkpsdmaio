@@ -76,7 +76,6 @@ class Telegramlib extends CI_Model{
 
     $header[] = "Content-Type: application/json";
 
-    curl_setopt($session, CURLOPT_HTTPHEADER, $header);
     curl_setopt($session, CURLOPT_URL, $url);
     curl_setopt($session, CURLOPT_RETURNTRANSFER, 1);
     curl_setopt($session, CURLOPT_CONNECTTIMEOUT, 100);
@@ -84,32 +83,50 @@ class Telegramlib extends CI_Model{
     curl_setopt($session, CURLOPT_SSL_VERIFYPEER, false);
 
     // dd(in_array($method_telegram, $listMethodForDataPost));
+    $dataPost = null;
     if(in_array($method_telegram, $listMethodForDataPost)){
-      $dataPost = null;
       if(isset($data['message']) && $method_telegram == "sendMessage"){
         $dataPost['chat_id'] = ($send_to);
         $dataPost['text'] = ($data['message']);
-        $dataPost['parse_mode'] = "HTML";
       } else {
         $dataPost = json_decode($data, true);
-        $dataPost['text'] = $dataPost['text'];
-        $dataPost['parse_mode'] = "HTML";
+        // $dataPost['text'] = $dataPost['text'];
       }
-      curl_setopt($session, CURLOPT_POST, true);
+    } else {
+        $dataPost = json_decode($data, true);
+    }
+    $dataPost['parse_mode'] = "HTML";
+    // dd($dataPost);
+    curl_setopt($session, CURLOPT_POST, true);
+    if($method_telegram == "sendDocument"){
+      $path = FCPATH . $dataPost['document'];
+      if(!file_exists($path)){
+        dd($path);
+      }
+      $dataPostDocs = [
+          'chat_id' => $dataPost['chat_id'],
+          'caption' => $dataPost['caption'],
+          'parse_mode' => $dataPost['parse_mode'],
+          'document' => new CURLFile($path, 'application/pdf', basename($path))
+        ];
+        $dataPost = $dataPostDocs;
+        curl_setopt($session, CURLOPT_POSTFIELDS, $dataPost);
+    } else {
+      curl_setopt($session, CURLOPT_HTTPHEADER, $header);
       curl_setopt($session, CURLOPT_POSTFIELDS, json_encode($dataPost));
     }
-    
+    // dd($dataPost);
     $result = curl_exec($session);
-
     $message = null;
     if(!$result){
         $message = curl_error($session);
     }
     curl_close($session);
 
+    $request = json_encode($dataPost);
     $this->telegramlib->general->insert('t_log_ws_telegram', [
       'url' => $url,
-      'request' => is_array($data) ? json_encode($data) : $data,
+      'request' => $request,
       'method' => $method,
       'response' => ($result),
       ]);

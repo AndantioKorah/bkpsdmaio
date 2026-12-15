@@ -310,7 +310,11 @@
                             ->get()->result_array();
             if($data){
                 foreach($data as $d){
-                    if($d['type'] == "text"){
+                    $allowedType = [
+                        'text',
+                        'file'
+                    ];
+                    if(in_array($d['type'], $allowedType)){
                         $tempCount = intval($d['temp_count']);
                         $tempCount += 1;
                         $updateCronSend = null;

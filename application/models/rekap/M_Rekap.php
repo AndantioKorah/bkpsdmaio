@@ -1909,9 +1909,13 @@
         // if($this->general_library->isProgrammer()){
         //     dd($flag_absen_aars.$flag_penerima_tpp);
         // }
-        $batasHitungAbsen = "2025-12-19"; // tahun 2025, batas hitung absen hanya sampai 19 desember 2025
-        $startExcludeCuti = "2025-12-01";
-        $endExcludeCuti = "2025-12-19";
+        // $batasHitungAbsen = "2025-12-19"; // tahun 2025, batas hitung absen hanya sampai 19 desember 2025
+        // $startExcludeCuti = "2025-12-01";
+        // $endExcludeCuti = "2025-12-19";
+
+        $batasHitungAbsen = "2026-12-18"; // tahun 2026, batas hitung absen hanya sampai 18 desember 2026
+        $startExcludeCuti = "2026-12-01";
+        $endExcludeCuti = "2026-12-18";
         // dd($flag_alpha);
         $rs = null;
         $periode = null;

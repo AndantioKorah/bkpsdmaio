@@ -10527,8 +10527,6 @@ public function submitEditJabatan(){
                             ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                         ]);
                     }
-
-                    
                 } else {
                     $rs['code'] = 1;
                     $rs['message'] = 'Gagal upload file';

@@ -85,6 +85,7 @@ class Ttelib{
         CURLOPT_USERPWD => $hash['username'].":".$hash['password'],
         CURLOPT_HTTPHEADER => array(
                 "Content-Type: application/json; charset=utf-8",
+                "X-Client-App: siladen"
             ),
         ));
 

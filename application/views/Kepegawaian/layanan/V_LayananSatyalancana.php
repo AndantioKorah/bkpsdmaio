@@ -300,7 +300,9 @@ ol {
 					style="margin-top: -45px;">
             <input type="hidden" id="sk_cpns" value="<?php if($sk_cpns) echo $sk_cpns['id']; else echo "";?>">
             <input type="hidden" id="nip" name="nip" value="<?= $this->general_library->getUserName();?>">
-			<input type="hidden" id="sk_pangkat" value="<?php if($sk_pangkat) echo $sk_pangkat['id']; else echo "";?>">
+			<!-- <input type="hidden" id="sk_pangkat" value="<?php if($sk_pangkat) echo $sk_pangkat['id']; else echo "";?>"> -->
+			<input type="hidden" id="sk_pangkat" value="<?php if($sk_pangkat && $sk_pangkat['gambarsk'] != null) echo $sk_pangkat['id']; else echo "";?>">
+
 			<input type="hidden" id="drh" value="<?php if($drh) echo $drh['id']; else echo "";?>">
 			<input type="hidden" id="sk_jabatan" value="<?php if($sk_jabatan) echo $sk_jabatan['id']; else echo "";?>">
 		
@@ -329,7 +331,7 @@ ol {
     
 
             <li>
-				<a class="<?php if($sk_pangkat) echo 'select'; else echo 'unselect';?>" <?php if($sk_pangkat) { ?>
+        <a class="<?php if($sk_pangkat && $sk_pangkat['gambarsk'] != null){ if($sk_pangkat['status'] == 1) echo "warning"; else echo "select"; } else echo "unselect" ;?>" <?php if($sk_pangkat && $sk_pangkat['gambarsk'] != null) { ?>
 				onclick="viewBerkasPangkat('<?=$sk_pangkat['gambarsk'];?>',2)" data-toggle="modal" data-target="#exampleModal"
 				<?php } ?>> <i class="fa fa-file-pdf"></i> SK Pangkat Akhir* <i
 				class="fas fa-<?php if($sk_pangkat) echo ''; else echo '';?>"></i></a>

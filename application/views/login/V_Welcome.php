@@ -374,7 +374,7 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
 
 
    const data = {
-      labels: ['January', 'February', 'March', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+      labels: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
       datasets: [
         {
           type: 'bar',

@@ -73,6 +73,18 @@ class C_Login extends CI_Controller
         //   if($this->general_library->cekKinerja() == null) {
         //     redirect('kinerja/realisasi');
         //   }
+        $data['hd_ringan'] = $this->kepegawaian->searchDataHukdisRingan();
+        $data['hd_sedang'] = $this->kepegawaian->searchDataHukdisSedang();
+        $data['hd_berat'] = $this->kepegawaian->searchDataHukdisBerat();
+
+        $data['hd_beratyear'] = $this->kepegawaian->searchDataHukdisBeratYear();
+        $data['hd_sedangyear'] = $this->kepegawaian->searchDataHukdisSedangYear();
+        $data['hd_ringanyear'] = $this->kepegawaian->searchDataHukdisRinganYear();
+
+
+        // $data['hd_beratlastyear'] = $this->kepegawaian->searchDataHukdisBeratLastYear();
+
+
 
         render('login/V_Welcome', '', '', $data);
     }

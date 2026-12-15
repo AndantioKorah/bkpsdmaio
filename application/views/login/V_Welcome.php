@@ -167,9 +167,55 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
       <!-- <div class="col-12 text-center">
           <h4 style="font-weight: bold;" id="live_date_time_welcome" class="nav-link"></h4>
       </div> -->
+
+
+      
       
   </div>
+
+
+  <div class="row">
+      <div class="col-12">
+            <div class="p-3">
+<div class="row" style="background-color: white; padding: 10px;">
+    <div class="col-lg-12 text-center p-3">
+   <br>
+      Dashboard Hukuman Disiplin Tahun <?=date('Y');?>
+      <div class="chart-container">
+    <canvas id="mixedChart" width="100" height="40"></canvas>
+  </div>
+    </div>
 </div>
+   </div>
+</div>
+
+
+  <div class="row">
+      <div class="col-12">
+            <div class="p-3">
+<div class="row" style="background-color: white; padding: 10px;">
+    <div class="col-lg-12 text-center p-3">
+   <br>
+       Dashboard Hukuman Disiplin Tahun <?=date('Y')-1;?> dan Tahun <?=date('Y');?>
+      <div class="chart-container">
+    <canvas id="mixedChart2" width="100" height="40"></canvas>
+  </div>
+    </div>
+</div>
+   </div>
+</div>
+
+
+      <!-- <div class="col-12 text-center">
+          <h4 style="font-weight: bold;" id="live_date_time_welcome" class="nav-link"></h4>
+      </div> -->
+  </div>
+  
+</div>
+
+
+
+
 
 <!-- Button trigger modal -->
 <button style="display:none" id="btnstatic" type="button" class="btn btn-primary" data-toggle="modal" data-target="#staticBackdrop">
@@ -241,6 +287,7 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
   </div>
 </div>
 
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
 
 <script>
   $(function(){
@@ -324,4 +371,146 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
                           }
                   });
   });
+
+
+   const data = {
+      labels: ['January', 'February', 'March', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+      datasets: [
+        {
+          type: 'bar',
+          label: 'Berat',
+          data: [
+            // <?=10;?>, 20, 30, 40,20, 30, 40, 50,20, 30
+               <?php
+          foreach ($hd_berat['hukdis'] as $hb) {
+            echo $hb['jumlah'].",";
+          }
+          ?>
+          ],
+          borderColor: 'rgb(255, 99, 132)',
+          backgroundColor: 'rgb(164, 0, 36)',
+          borderWidth: 1,
+          order: 2 // Angka lebih besar digambar lebih dulu (di belakang)
+        },
+        {
+          type: 'bar',
+          label: 'Ringan',
+          data: [<?php
+          foreach ($hd_ringan['hukdis'] as $hr) {
+            echo $hr['jumlah'].",";
+          }
+          ?>],
+          fill: false,
+          borderColor: 'rgb(54, 162, 235)',
+          backgroundColor: 'rgb(54, 162, 235)',
+          tension: 0.1,
+          order: 1 // Angka lebih kecil digambar di atas dataset lain
+        },
+        {
+          type: 'bar',
+          label: 'Sedang',
+          data: [<?php
+          foreach ($hd_sedang['hukdis'] as $hs) {
+            echo $hs['jumlah'].",";
+          }
+          ?>],
+          fill: false,
+          borderColor: 'rgb(222, 238, 5)',
+          backgroundColor: 'rgb(237, 156, 90)',
+          tension: 0.1,
+          order: 1 // Angka lebih kecil digambar di atas dataset lain
+        }
+      ]
+    };
+
+
+    const data2 = {
+      labels: ['2025', '2026'],
+      datasets: [
+        {
+          type: 'bar',
+          label: 'Berat',
+          data: [
+            // <?=10;?>, 20, 30, 40,20, 30, 40, 50,20, 30
+               <?php
+          foreach ($hd_beratyear['hukdis'] as $hb) {
+            echo $hb['jumlah'].",";
+          }
+          ?>
+          ],
+          borderColor: 'rgb(255, 99, 132)',
+          backgroundColor: 'rgb(164, 0, 36)',
+          borderWidth: 1,
+          order: 2 // Angka lebih besar digambar lebih dulu (di belakang)
+        },
+        {
+          type: 'bar',
+          label: 'Ringan',
+          data: [<?php
+          foreach ($hd_ringanyear['hukdis'] as $hb) {
+            echo $hb['jumlah'].",";
+          }
+          ?>],
+          fill: false,
+          borderColor: 'rgb(54, 162, 235)',
+          backgroundColor: 'rgb(54, 162, 235)',
+          tension: 0.1,
+          order: 1 // Angka lebih kecil digambar di atas dataset lain
+        },
+        {
+          type: 'bar',
+          label: 'Sedang',
+          data: [<?php
+          foreach ($hd_sedangyear['hukdis'] as $hb) {
+            echo $hb['jumlah'].",";
+          }
+          ?>],
+          fill: false,
+          borderColor: 'rgb(222, 238, 5)',
+          backgroundColor: 'rgb(237, 156, 90)',
+          tension: 0.1,
+          order: 1 // Angka lebih kecil digambar di atas dataset lain
+        }
+      ]
+    };
+
+    const config = {
+      type: 'bar', // Tipe dasar grafik
+      data: data,
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    };
+
+
+  const config2 = {
+      type: 'bar', // Tipe dasar grafik
+      data: data2,
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    };
+
+
+    const myChart = new Chart(
+document.getElementById('mixedChart'),
+config
+);
+
+
+    const myChart2 = new Chart(
+document.getElementById('mixedChart2'),
+config2
+);
+
 </script>

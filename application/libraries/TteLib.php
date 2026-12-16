@@ -76,7 +76,7 @@ class Ttelib{
         $table_ref = isset($data['table_ref']) ? $data['table_ref'] : 0;
         unset($data['table_ref']);
 
-        $token = encryptData(SILADEN_PUBLIC_KEY.";".gmdate('Y-m-d H:i:s').";".SILADEN_SECRET_KEY, SILADEN_PUBLIC_KEY);
+        $token = encryptData(SILADEN_PUBLIC_KEY.";".gmdate('Y-m-d H:i:s').";".SILADEN_SECRET_KEY, SILADEN_SECRET_KEY);
 
         $dataPost = [
             'data' => encryptData($data['file'], SILADEN_SECRET_KEY),

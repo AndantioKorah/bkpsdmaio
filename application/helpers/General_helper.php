@@ -2207,13 +2207,13 @@ function AESDecrypt($encrypted_data, $publicKey = ""){
     );
 }
 
-function encryptData($plaintext, $publicKey)
+function encryptData($plaintext, $encryptKey)
 {
     $cipher = 'AES-256-CBC';
 
-    // Turunkan dua kunci berbeda dari $publicKey: satu untuk enkripsi, satu untuk HMAC
-    $encKey = hash('sha256', 'enc' . $publicKey, true); // 32 byte (AES-256)
-    $macKey = hash('sha256', 'mac' . $publicKey, true);
+    // Turunkan dua kunci berbeda dari $encryptKey: satu untuk enkripsi, satu untuk HMAC
+    $encKey = hash('sha256', 'enc' . $encryptKey, true); // 32 byte (AES-256)
+    $macKey = hash('sha256', 'mac' . $encryptKey, true);
 
     // IV acak 16 byte (openssl_random_pseudo_bytes ada sejak PHP 5)
     $iv = openssl_random_pseudo_bytes(16);
@@ -2236,12 +2236,12 @@ function encryptData($plaintext, $publicKey)
     return base64_encode($iv . $ciphertext . $hmac);
 }
 
-function decryptData($encoded, $publicKey)
+function decryptData($encoded, $encryptKey)
 {
     $cipher = 'AES-256-CBC';
 
-    $encKey = hash('sha256', 'enc' . $publicKey, true);
-    $macKey = hash('sha256', 'mac' . $publicKey, true);
+    $encKey = hash('sha256', 'enc' . $encryptKey, true);
+    $macKey = hash('sha256', 'mac' . $encryptKey, true);
 
     $raw = base64_decode((string) $encoded, true);
     if ($raw === false || strlen($raw) < 48) { // minimal 16 (iv) + 32 (hmac)

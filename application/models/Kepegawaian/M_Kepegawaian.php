@@ -11896,6 +11896,492 @@ public function getFileForKarisKarsu()
         return $query;  
     }
 
+    public function searchDataHukdisRingan(){
+        $tahun = date('Y');
+        $this->db->select('a.* ,MONTH(a.tglsurat) as bulan')
+                    ->from('db_pegawai.pegdisiplin a')
+                    //  ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    // ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    // ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    // ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where('YEAR(a.tglsurat)', $tahun)
+                    ->where('a.status', 2)
+                    ->where('a.hd', 10)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][1]['bulan'] = 1;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][2]['bulan'] = 2;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+        $result['hukdis'][3]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][3]['bulan'] = 3;
+        $result['hukdis'][3]['jumlah'] = 0;
+
+        $result['hukdis'][4]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][4]['bulan'] = 4;
+        $result['hukdis'][4]['jumlah'] = 0;
+
+        $result['hukdis'][5]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][5]['bulan'] = 5;
+        $result['hukdis'][5]['jumlah'] = 0;
+
+        $result['hukdis'][6]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][6]['bulan'] = 6;
+        $result['hukdis'][6]['jumlah'] = 0;
+
+        $result['hukdis'][7]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][7]['bulan'] = 7;
+        $result['hukdis'][7]['jumlah'] = 0;
+
+        $result['hukdis'][8]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][8]['bulan'] = 8;
+        $result['hukdis'][8]['jumlah'] = 0;
+
+        $result['hukdis'][9]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][9]['bulan'] = 9;
+        $result['hukdis'][9]['jumlah'] = 0;
+
+        $result['hukdis'][10]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][10]['bulan'] = 10;
+        $result['hukdis'][10]['jumlah'] = 0;
+
+         $result['hukdis'][11]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][11]['bulan'] = 11;
+        $result['hukdis'][11]['jumlah'] = 0;
+
+        $result['hukdis'][12]['jenis_hukdis'] = 'Ringan';
+        $result['hukdis'][12]['bulan'] = 12;
+        $result['hukdis'][12]['jumlah'] = 0;
+
+        foreach($hukdis as $hd){
+
+        if($hd['bulan'] == 1 && $hd['hd'] == 10) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 2 && $hd['hd'] == 10) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 3 && $hd['hd'] == 10) {
+        $result['hukdis'][3]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 4 && $hd['hd'] == 10) {
+        $result['hukdis'][4]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 5 && $hd['hd'] == 10) {
+        $result['hukdis'][5]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 6 && $hd['hd'] == 10) {
+        $result['hukdis'][6]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 7 && $hd['hd'] == 10) {
+        $result['hukdis'][7]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 8 && $hd['hd'] == 10) {
+        $result['hukdis'][8]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 9 && $hd['hd'] == 10) {
+        $result['hukdis'][9]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 10 && $hd['hd'] == 10) {
+        $result['hukdis'][10]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 11 && $hd['hd'] == 10) {
+        $result['hukdis'][11]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 12 && $hd['hd'] == 10) {
+        $result['hukdis'][12]['jumlah']++;
+        }
+        }   
+
+        return $result;
+        }
+
+        public function searchDataHukdisSedang(){
+        // $tahun = date('Y');
+        //     $this->db->select('count(a.id) as total, MONTH(a.tglsurat) as bulan')
+        //             ->from('db_pegawai.pegdisiplin a')
+        //             ->where('a.flag_active', 1)
+        //             ->where('YEAR(a.tglsurat)', $tahun)
+        //             ->where('a.status', 2)
+        //             ->where('a.hd', 20)
+        //             ->group_by(' MONTH(a.tglsurat)')
+        //             ->order_by('a.tglsurat', 'asc');
+        //     return $this->db->get()->result_array();
+
+         $tahun = date('Y');
+        $this->db->select('a.* ,MONTH(a.tglsurat) as bulan')
+                    ->from('db_pegawai.pegdisiplin a')
+                    //  ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    // ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    // ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    // ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where('YEAR(a.tglsurat)', $tahun)
+                    ->where('a.status', 2)
+                    ->where('a.hd', 20)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][1]['bulan'] = 1;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][2]['bulan'] = 2;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+        $result['hukdis'][3]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][3]['bulan'] = 3;
+        $result['hukdis'][3]['jumlah'] = 0;
+
+        $result['hukdis'][4]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][4]['bulan'] = 4;
+        $result['hukdis'][4]['jumlah'] = 0;
+
+        $result['hukdis'][5]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][5]['bulan'] = 5;
+        $result['hukdis'][5]['jumlah'] = 0;
+
+        $result['hukdis'][6]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][6]['bulan'] = 6;
+        $result['hukdis'][6]['jumlah'] = 0;
+
+        $result['hukdis'][7]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][7]['bulan'] = 7;
+        $result['hukdis'][7]['jumlah'] = 0;
+
+        $result['hukdis'][8]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][8]['bulan'] = 8;
+        $result['hukdis'][8]['jumlah'] = 0;
+
+        $result['hukdis'][9]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][9]['bulan'] = 9;
+        $result['hukdis'][9]['jumlah'] = 0;
+
+        $result['hukdis'][10]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][10]['bulan'] = 10;
+        $result['hukdis'][10]['jumlah'] = 0;
+
+         $result['hukdis'][11]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][11]['bulan'] = 11;
+        $result['hukdis'][11]['jumlah'] = 0;
+
+        $result['hukdis'][12]['jenis_hukdis'] = 'Sedang';
+        $result['hukdis'][12]['bulan'] = 12;
+        $result['hukdis'][12]['jumlah'] = 0;
+
+        foreach($hukdis as $hd){
+
+        if($hd['bulan'] == 1 && $hd['hd'] == 20) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 2 && $hd['hd'] == 20) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 3 && $hd['hd'] == 20) {
+        $result['hukdis'][3]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 4 && $hd['hd'] == 20) {
+        $result['hukdis'][4]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 5 && $hd['hd'] == 20) {
+        $result['hukdis'][5]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 6 && $hd['hd'] == 20) {
+        $result['hukdis'][6]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 7 && $hd['hd'] == 20) {
+        $result['hukdis'][7]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 8 && $hd['hd'] == 20) {
+        $result['hukdis'][8]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 9 && $hd['hd'] == 20) {
+        $result['hukdis'][9]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 10 && $hd['hd'] == 20) {
+        $result['hukdis'][10]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 11 && $hd['hd'] == 20) {
+        $result['hukdis'][11]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 12 && $hd['hd'] == 20) {
+        $result['hukdis'][12]['jumlah']++;
+        }
+        }   
+
+        return $result;
+
+        }
+
+        public function searchDataHukdisBerat(){
+        $tahun = date('Y');
+        $this->db->select('a.* ,MONTH(a.tglsurat) as bulan')
+                    ->from('db_pegawai.pegdisiplin a')
+                    //  ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    // ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    // ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    // ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where('YEAR(a.tglsurat)', $tahun)
+                    ->where('a.status', 2)
+                    ->where('a.hd', 30)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][1]['bulan'] = 0;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][2]['bulan'] = 2;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+        $result['hukdis'][3]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][3]['bulan'] = 3;
+        $result['hukdis'][3]['jumlah'] = 0;
+
+        $result['hukdis'][4]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][4]['bulan'] = 4;
+        $result['hukdis'][4]['jumlah'] = 0;
+
+        $result['hukdis'][5]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][5]['bulan'] = 5;
+        $result['hukdis'][5]['jumlah'] = 0;
+
+        $result['hukdis'][6]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][6]['bulan'] = 6;
+        $result['hukdis'][6]['jumlah'] = 0;
+
+        $result['hukdis'][7]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][7]['bulan'] = 7;
+        $result['hukdis'][7]['jumlah'] = 0;
+
+        $result['hukdis'][8]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][8]['bulan'] = 8;
+        $result['hukdis'][8]['jumlah'] = 0;
+
+        $result['hukdis'][9]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][9]['bulan'] = 9;
+        $result['hukdis'][9]['jumlah'] = 0;
+
+         $result['hukdis'][10]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][10]['bulan'] = 10;
+        $result['hukdis'][10]['jumlah'] = 0;
+
+         $result['hukdis'][11]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][11]['bulan'] = 11;
+        $result['hukdis'][11]['jumlah'] = 0;
+
+        $result['hukdis'][12]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][12]['bulan'] = 12;
+        $result['hukdis'][12]['jumlah'] = 0;
+
+        foreach($hukdis as $hd){
+
+        if($hd['bulan'] == 1 && $hd['hd'] == 30) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 2 && $hd['hd'] == 30) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 3 && $hd['hd'] == 30) {
+        $result['hukdis'][3]['jumlah']++;
+        } 
+
+        if($hd['bulan'] == 4 && $hd['hd'] == 30) {
+        $result['hukdis'][4]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 5 && $hd['hd'] == 30) {
+        $result['hukdis'][5]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 6 && $hd['hd'] == 30) {
+        $result['hukdis'][6]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 7 && $hd['hd'] == 30) {
+        $result['hukdis'][7]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 8 && $hd['hd'] == 30) {
+        $result['hukdis'][8]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 9 && $hd['hd'] == 30) {
+        $result['hukdis'][9]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 10 && $hd['hd'] == 30) {
+        $result['hukdis'][10]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 11 && $hd['hd'] == 30) {
+        $result['hukdis'][11]['jumlah']++;
+        }
+
+        if($hd['bulan'] == 12 && $hd['hd'] == 30) {
+        $result['hukdis'][12]['jumlah']++;
+        }
+        }   
+        return $result;
+    }
+
+     public function searchDataHukdisBeratYear(){
+        $tahun = date('Y');
+          $tahunlalu = date('Y')-1;
+        $this->db->select('a.* ,YEAR(a.tglsurat) as tahun')
+                    ->from('db_pegawai.pegdisiplin a')
+                     ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where_in('YEAR(a.tglsurat)', [$tahun,$tahunlalu])
+                    ->where('a.status', 2)
+                    ->where('a.hd', 30)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][1]['tahun'] = $tahunlalu;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][2]['tahun'] = $tahun;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+      
+
+        foreach($hukdis as $hd){
+        if($hd['tahun'] == $tahunlalu && $hd['hd'] == 30) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+       if($hd['tahun'] == $tahun && $hd['hd'] == 30) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+        } 
+        return $result;
+    }
+
+     public function searchDataHukdisSedangYear(){
+        $tahun = date('Y');
+          $tahunlalu = date('Y')-1;
+        $this->db->select('a.* ,YEAR(a.tglsurat) as tahun')
+                    ->from('db_pegawai.pegdisiplin a')
+                     ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where_in('YEAR(a.tglsurat)', [$tahun,$tahunlalu])
+                    ->where('a.status', 2)
+                    ->where('a.hd', 20)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][1]['tahun'] = $tahunlalu;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][2]['tahun'] = $tahun;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+      
+
+        foreach($hukdis as $hd){
+        if($hd['tahun'] == $tahunlalu && $hd['hd'] == 20) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+       if($hd['tahun'] == $tahun && $hd['hd'] == 20) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+        } 
+        return $result;
+    }
+
+    public function searchDataHukdisRinganYear(){
+        $tahun = date('Y');
+          $tahunlalu = date('Y')-1;
+        $this->db->select('a.* ,YEAR(a.tglsurat) as tahun')
+                    ->from('db_pegawai.pegdisiplin a')
+                     ->join('db_pegawai.pegawai b', 'a.id_pegawai = b.id_peg')
+                    ->join('db_pegawai.hd c', 'a.hd = c.idk')
+                    ->join('db_pegawai.jhd d', 'a.jhd = d.id_jhd')
+                    ->join('db_pegawai.unitkerja e', 'b.skpd = e.id_unitkerja')
+                    ->where('a.flag_active', 1)
+                    ->where_in('YEAR(a.tglsurat)', [$tahun,$tahunlalu])
+                    ->where('a.status', 2)
+                    ->where('a.hd', 10)
+                    ->order_by('a.tglsurat', 'asc');
+
+        $hukdis = $this->db->get()->result_array();
+        $no = 1;
+
+        $result['hukdis'][1]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][1]['tahun'] = $tahunlalu;
+        $result['hukdis'][1]['jumlah'] = 0;
+
+        $result['hukdis'][2]['jenis_hukdis'] = 'Berat';
+        $result['hukdis'][2]['tahun'] = $tahun;
+        $result['hukdis'][2]['jumlah'] = 0;
+
+      
+
+        foreach($hukdis as $hd){
+        if($hd['tahun'] == $tahunlalu && $hd['hd'] == 10) {
+        $result['hukdis'][1]['jumlah']++;
+        } 
+       if($hd['tahun'] == $tahun && $hd['hd'] == 10) {
+        $result['hukdis'][2]['jumlah']++;
+        } 
+        } 
+        return $result;
+    }
+
     
 
     public function getCutiCltn()

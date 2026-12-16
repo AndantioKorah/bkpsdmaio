@@ -362,7 +362,7 @@
         bagi = Math.floor(nilai / 10);
         penyimpanan = terbilang(bagi) + ' Puluh' + terbilang(nilai % 10);
       } else if (nilai < 200) {
-        penyimpanan = ' Seratus' + terbilang(nilai - 100);
+        penyimpanan = ' ' + terbilang(nilai - 100);
       } else if (nilai < 1000) {
         bagi = Math.floor(nilai / 100);
         penyimpanan = terbilang(bagi) + ' Ratus' + terbilang(nilai % 100);

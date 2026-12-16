@@ -1393,7 +1393,7 @@ function terbilang($x)
     elseif ($x < 100)
         return terbilang($x / 10) . " Puluh " . terbilang($x % 10);
     elseif ($x < 200)
-        return " Seratus" . terbilang($x - 100);
+        return " Seratus " . terbilang($x - 100);
     elseif ($x < 1000)
         return terbilang($x / 100) . " Ratus " . terbilang($x % 100);
     elseif ($x < 2000)

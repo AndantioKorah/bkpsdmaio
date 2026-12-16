@@ -39,13 +39,13 @@
         <button onclick="location.reload()" class="btn btn-block btn-navy"><i class="fa fa-refresh"></i> REFRESH</button>
       </div>
     <?php } else {
-      if($result){
-      $header = 'DOKUMEN TERVERIFIKASI <i class="fa fa-check"></i>';
-      $sub_header = $result['description'];
-      $header_color = '#009900';
-      if($result['conclusion'] != 'VALID'){
-        $header = 'DOKUMEN TIDAK VALID <i class="fa fa-times"></i>';
-        $header_color = '#cc2900';
+      if($code == 200){
+        $header = 'DOKUMEN TERVERIFIKASI <i class="fa fa-check"></i>';
+        $sub_header = $result['description'];
+        $header_color = '#009900';
+        if($result['conclusion'] != 'VALID'){
+          $header = 'DOKUMEN TIDAK VALID <i class="fa fa-times"></i>';
+          $header_color = '#cc2900';
       }
     ?>
       <div class="row">

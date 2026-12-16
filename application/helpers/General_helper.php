@@ -2207,6 +2207,83 @@ function AESDecrypt($encrypted_data, $publicKey = ""){
     );
 }
 
+function encryptData($plaintext, $publicKey)
+{
+    $cipher = 'AES-256-CBC';
+
+    // Turunkan dua kunci berbeda dari $publicKey: satu untuk enkripsi, satu untuk HMAC
+    $encKey = hash('sha256', 'enc' . $publicKey, true); // 32 byte (AES-256)
+    $macKey = hash('sha256', 'mac' . $publicKey, true);
+
+    // IV acak 16 byte (openssl_random_pseudo_bytes ada sejak PHP 5)
+    $iv = openssl_random_pseudo_bytes(16);
+
+    $ciphertext = openssl_encrypt(
+        (string) $plaintext,
+        $cipher,
+        $encKey,
+        OPENSSL_RAW_DATA, // hasil mentah, bukan base64 ganda
+        $iv
+    );
+    if ($ciphertext === false) {
+        return false;
+    }
+
+    // Tanda tangan atas (iv + ciphertext) untuk mencegah pemalsuan
+    $hmac = hash_hmac('sha256', $iv . $ciphertext, $macKey, true);
+
+    // Gabung: iv(16) + ciphertext + hmac(32), lalu base64 supaya aman dikirim
+    return base64_encode($iv . $ciphertext . $hmac);
+}
+
+function decryptData($encoded, $publicKey)
+{
+    $cipher = 'AES-256-CBC';
+
+    $encKey = hash('sha256', 'enc' . $publicKey, true);
+    $macKey = hash('sha256', 'mac' . $publicKey, true);
+
+    $raw = base64_decode((string) $encoded, true);
+    if ($raw === false || strlen($raw) < 48) { // minimal 16 (iv) + 32 (hmac)
+        return false;
+    }
+
+    $iv         = substr($raw, 0, 16);
+    $hmac       = substr($raw, -32);
+    $ciphertext = substr($raw, 16, strlen($raw) - 48);
+
+    // Periksa tanda tangan dulu SEBELUM dekripsi
+    $calc = hash_hmac('sha256', $iv . $ciphertext, $macKey, true);
+    if (!hash_equals($calc, $hmac)) {
+        return false; // data diubah / kunci salah
+    }
+
+    return openssl_decrypt($ciphertext, $cipher, $encKey, OPENSSL_RAW_DATA, $iv);
+}
+
+function verifyToken($token, $secret){
+    $decrypted = decryptData($token, $secret);
+    if($decrypted){
+        
+    }
+}
+
+if (!function_exists('hash_equals')) {
+    function hash_equals($known, $user)
+    {
+        $known = (string) $known;
+        $user  = (string) $user;
+        if (strlen($known) !== strlen($user)) {
+            return false;
+        }
+        $result = 0;
+        for ($i = 0; $i < strlen($known); $i++) {
+            $result |= ord($known[$i]) ^ ord($user[$i]);
+        }
+        return $result === 0;
+    }
+}
+
 function toTelegramHtml($text){
     $text = (string) $text;
 

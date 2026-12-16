@@ -166,7 +166,6 @@ user_guide_src/cilexer/pycilexer.egg-info/*
 /tests/tests/
 /tests/results/
 
-
 # ---------------------------------------------------------------------
 # 8. (OPSIONAL) KONFIGURASI RAHASIA
 #    Hapus tanda # jika password database / token API tidak ingin ikut
@@ -174,3 +173,5 @@ user_guide_src/cilexer/pycilexer.egg-info/*
 #    (salin dari database.example.php).
 # ---------------------------------------------------------------------
 # application/config/database.php
+
+application/config/credentials.php

@@ -1,4 +1,5 @@
 <?php
+require_once 'credentials.php';
 require_once 'response_code_constants.php';
 
 

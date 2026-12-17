@@ -3278,7 +3278,7 @@ public function submitVerifikasiDokumen(){
         // $img = imagegrabscreen();
         // imagepng($im, $urlFile);
         // base64ToFile($base64, $urlFile);
-        base64ToFile($base64, $urlFile);
+        // base64ToFile($base64, $urlFile);
 
         $peg = $this->db->select('b.id as id_m_user, a.*')
                         ->from('db_pegawai.pegawai a')

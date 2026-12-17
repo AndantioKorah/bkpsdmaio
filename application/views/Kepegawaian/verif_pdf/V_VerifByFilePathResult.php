@@ -39,7 +39,7 @@
         <button onclick="location.reload()" class="btn btn-block btn-navy"><i class="fa fa-refresh"></i> REFRESH</button>
       </div>
     <?php } else {
-      if($code == 200){
+      if($code == 200 && isset($result)){
         $header = 'DOKUMEN TERVERIFIKASI <i class="fa fa-check"></i>';
         $sub_header = $result['description'];
         $header_color = '#009900';
@@ -149,6 +149,9 @@
       <div class="text-center">
         <h2 style="color: red; font-weight: bold;"><i class="fa fa-times"></i> TERJADI KESALAHAN</h2>
         <button onclick="location.reload()" class="btn btn-block btn-navy"><i class="fa fa-refresh"></i> REFRESH</button>
+        <?php if(isset($code) && $code != 200){ ?>
+          <h6 class="mt-2" style="color: red; font-weight: bold;"><i><?=$data?></i></h2>
+        <?php } ?>
       </div>
     <?php } } ?>
   </div>

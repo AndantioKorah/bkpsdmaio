@@ -57,8 +57,10 @@ class C_VerifTte extends CI_Controller
 			$req = [
 				'file' => base_url().$data['filePath']
 			];
-			$data = ($this->ttelib->bridgingVerifPdf($req));
-			if($data && $data['code'] == 200){
+			$resp = ($this->ttelib->bridgingVerifPdf($req));
+			$data = null;
+			if($resp && $resp['code'] == 200 && $resp['data']){
+				$data = $resp;
 				$data['filePath'] = $filePath;
 				$data['result'] = ($data['data']);
 				if(isset($data['result']['data']['signatureInformations'])){
@@ -66,6 +68,9 @@ class C_VerifTte extends CI_Controller
 						return $a['signatureDate'] <=> $b['signatureDate'];
 					});
 				}
+			} else {
+				$data = $resp;
+				// dd($data);
 			}
 		}
 		$this->load->view('kepegawaian/verif_pdf/V_VerifByFilePathResult', $data);

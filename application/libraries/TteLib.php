@@ -107,10 +107,15 @@ class Ttelib{
         ));
         $response = curl_exec($curl);
         $err = curl_error($curl);
-        
+
         $resp['code'] = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        $resp['data'] = json_decode(json_decode($response, true), true);        
+        $resp['data'] = json_decode($response, true);        
         $resp['err'] = null;        
+        
+        // if(is_string($response)){
+        //     $resp['code'] = 500;
+        //     $resp['data'] = $response; 
+        // }
 
         if($err){
             $response = $err;

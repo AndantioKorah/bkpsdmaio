@@ -85,15 +85,15 @@
 
 
 </style>
-<body id="bodysurat">
+<body id="bodysurat" >
 	<div class="header" style="margin-top:-40px;">
-		<?php $this->load->view('kepegawaian/surat/V_KopSurat.php');?>
-		<!-- <?php $this->load->view('adminkit/partials/V_HeaderSKCuti.php');?> -->
+		<?php 
+		// $this->load->view('kepegawaian/surat/V_KopSurat.php');
+		?>
+		<?php $this->load->view('adminkit/partials/V_HeaderSKCuti.php');?>
 
 	</div>
-	<!-- <div style="text-align: center;margin-bottom:-10px;">
-	<img style="width: 100px;" src="<?=base_url('assets/adminkit/img/pnggaruda.png')?>">
-	</div> -->
+	
 	
 	<table style="width:100%;" border="0">
         <tr>

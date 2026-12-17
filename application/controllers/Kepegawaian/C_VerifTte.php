@@ -42,21 +42,32 @@ class C_VerifTte extends CI_Controller
 		// $data['file_exists'] = 1;
 
 		if(file_exists($data['filePath'])){
+			// dd(base_url().$data['filePath']);
 			// comment ini untuk live
-			$data['file_exists'] = 1;
-			$base64file = convertToBase64($data['filePath']);
-			$req = [
-				'file' => $base64file
-			];
-			$data['result'] = json_decode($this->ttelib->verifPdf($req), true);
+			// $data['file_exists'] = 1;
+			// $base64file = convertToBase64($data['filePath']);
+			// $req = [
+			// 	'file' => $base64file
+			// ];
+			// $data['result'] = json_decode($this->ttelib->verifPdf($req), true);
 
-			if(isset($data['result']['signatureInformations'])){
-				usort($data['result']['signatureInformations'], function($a,$b) {
-					return $a['signatureDate'] <=> $b['signatureDate'];
-				});
+			$data['file_exists'] = 1;
+			$filePath = $data['filePath'];
+			// $base64file = ($data['filePath']);
+			$req = [
+				'file' => base_url().$data['filePath']
+			];
+			$data = ($this->ttelib->bridgingVerifPdf($req));
+			if($data && $data['code'] == 200){
+				$data['filePath'] = $filePath;
+				$data['result'] = ($data['data']);
+				if(isset($data['result']['data']['signatureInformations'])){
+					usort($data['result']['data']['signatureInformations'], function($a,$b) {
+						return $a['signatureDate'] <=> $b['signatureDate'];
+					});
+				}
 			}
 		}
-
 		$this->load->view('kepegawaian/verif_pdf/V_VerifByFilePathResult', $data);
 	}
 

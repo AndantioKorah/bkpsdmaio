@@ -1,5 +1,6 @@
 <?php 
 defined('BASEPATH') OR exit('No direct script access allowed');
+date_default_timezone_set("Asia/Singapore");
 
 class Ttelib{
     // ganti dg url api dan token sesuai di admin panel
@@ -7,6 +8,7 @@ class Ttelib{
     public $USERNAME;
     public $PASSWORD;
     public $STATE;
+    public $URL_BRIDGING;
     protected $tte;
 
     public function __construct()
@@ -15,7 +17,7 @@ class Ttelib{
         $this->URL = "103.186.201.237/";
         $this->USERNAME = "esign";
         $this->PASSWORD = "qwerty";
-        $this->URL_BRIDGING = 'siladen.manadokota.go.id/bridging/';
+        $this->URL_BRIDGING = 'http://103.178.14.151/bridging/';
         if($this->STATE == 'PROD'){
             // $this->URL = "103.178.15.54/";
             $this->URL = "103.178.14.158/";
@@ -36,6 +38,12 @@ class Ttelib{
         ];
     }
 
+    public function bridgingHash(){
+        return [
+            'url' => $this->URL_BRIDGING,
+        ];
+    }
+
     public function signPdfNikPass($data){
         $hash = $this->hash();
         $url = $hash['url'].'api/v2/sign/pdf';
@@ -53,8 +61,70 @@ class Ttelib{
         return $this->postCurl($url, $data, 'POST');
     }
 
+    public function bridgingVerifPdf($data){
+        return $this->bridgingPostCurl($this->URL_BRIDGING."ws/tte/verif-pdf", $data);
+    }
+
     public function saveLog($data){
         $this->tte->general->insert('t_log_tte', $data);
+    }
+
+    function bridgingPostCurl($url, $data, $method = "POST") {
+        $id_ref = isset($data['id_ref']) ? $data['id_ref'] : 0;
+        unset($data['id_ref']);
+        
+        $table_ref = isset($data['table_ref']) ? $data['table_ref'] : 0;
+        unset($data['table_ref']);
+
+        $token = encryptData(SILADEN_PUBLIC_KEY.";".gmdate('Y-m-d H:i:s').";".SILADEN_SECRET_KEY, SILADEN_SECRET_KEY);
+
+        $dataPost = [
+            'data' => encryptData($data['file'], SILADEN_SECRET_KEY),
+            'public_key' => SILADEN_PUBLIC_KEY
+        ];
+        
+        $request_json = json_encode($dataPost, JSON_UNESCAPED_SLASHES); 
+        $hash = $this->hash();
+        $curl = curl_init();
+        // dd(json_encode($data));
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => $url,
+        CURLOPT_SSL_VERIFYHOST => false,
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => "",
+        CURLOPT_MAXREDIRS => 10,
+        // CURLOPT_TIMEOUT => 20,
+        // CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_POSTFIELDS => $request_json,
+        CURLOPT_TIMEOUT => 90,
+        // CURLOPT_HTTPAUTH => CURLAUTH_ANY,
+        CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json; charset=utf-8",
+                "X-Client-App: siladen",
+                "X-Auth-Token: ".$token
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        
+        $resp['code'] = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        $resp['data'] = json_decode(json_decode($response, true), true);        
+        $resp['err'] = null;        
+
+        if($err){
+            $response = $err;
+            $resp['err'] = $err;
+        }
+        curl_close($curl);
+        $this->saveLog([
+            'id_ref' => ($id_ref),
+            'table_ref' => $table_ref,
+            'request' => $request_json,
+            'response' => json_encode($resp),
+            'url' => $url
+        ]);
+        return $resp;
     }
 
     function postCurl($url, $data, $method = "POST") {

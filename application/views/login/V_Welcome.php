@@ -180,7 +180,7 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
 <div class="row" style="background-color: white; padding: 10px;">
     <div class="col-lg-12 text-center p-3">
    <br>
-      Dashboard Hukuman Disiplin Tahun <?=date('Y');?>
+      Dashboard Hukuman Disiplin Pemerintah Kota Manado Tahun <?=date('Y');?>
       <div class="chart-container">
     <canvas id="mixedChart" width="100" height="40"></canvas>
   </div>
@@ -196,7 +196,7 @@ if(!$this->general_library->isWalikota() || !$this->general_library->isGuest()){
 <div class="row" style="background-color: white; padding: 10px;">
     <div class="col-lg-12 text-center p-3">
    <br>
-       Dashboard Hukuman Disiplin Tahun <?=date('Y')-1;?> dan Tahun <?=date('Y');?>
+       Dashboard Hukuman Disiplin Pemerintah Kota Manado Tahun <?=date('Y')-1;?> dan Tahun <?=date('Y');?>
       <div class="chart-container">
     <canvas id="mixedChart2" width="100" height="40"></canvas>
   </div>

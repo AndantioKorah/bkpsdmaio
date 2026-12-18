@@ -536,6 +536,9 @@ class C_Kinerja extends CI_Controller
             redirect('kinerja/realisasi');
           }
 
+          
+          
+
         $date = new DateTime();
         // $date->modify("last day of previous month");
         // $data['maxDate'] = countMaxDateUpload2(formatDateOnlyForEdit($date->format("Y-m-d")), 3, 'minus');
@@ -552,9 +555,16 @@ class C_Kinerja extends CI_Controller
     public function verifikasiTinjauAbsensi()
     {
 
+    
         if($this->general_library->cekKinerja() == null) {
             redirect('kinerja/realisasi');
           }
+
+         
+        if(!$this->general_library->isHakAkses('verifikasi_peninjauan_absensi')){
+            redirect('logout');
+        }
+
         // $data['unitkerja'] = $this->master->getAllUnitKerja();
         $data['unitkerja'] = $this->master->getAllMasterSkpd();
         $data['verifikator'] = $this->kinerja->getVerifikatorPeninjauan();
@@ -904,8 +914,16 @@ class C_Kinerja extends CI_Controller
 
     public function verifikasiDokumenPendukung()
     {
+        if($this->general_library->isProgrammer() || $this->general_library->isAdminAplikasi() 
+				|| $this->general_library->isHakAkses('menu_bidang_pekin') 
+				|| $this->general_library->getBidangUser() == ID_BIDANG_PEKIN
+				|| $this->general_library->isHakAkses('verifikasi_keterangan_presensi')){
         $data['unitkerja'] = $this->master->getAllUnitKerja();
         render('kinerja/V_VerifDokumenPendukungAbsensi', '', '', $data);
+        } else {
+            redirect('logout');
+        }
+        
     }
 
     public function searchVerifDokumen()

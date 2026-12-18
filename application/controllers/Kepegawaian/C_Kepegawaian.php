@@ -3434,7 +3434,8 @@ class C_Kepegawaian extends CI_Controller
 					// 'format' => [215, 330],
 					'default_font_size' => 10,
 					'default_font' => 'times',
-					'debug' => true
+					'debug' => true,
+					    'margin_top'    => 5,
 				]);
 				$random_number = intval( "0" . rand(1,9) . rand(0,9) . rand(0,9) . rand(0,9) . rand(0,9) );
 

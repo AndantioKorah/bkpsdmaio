@@ -2366,7 +2366,7 @@
                 $bulan_dok = $dok['bulan'] < 10 ? '0'.$dok['bulan'] : $dok['bulan'];
                 $date_dok = $dok['tahun'].'-'.$bulan_dok.'-'.$tanggal_dok;
                
-                if(intval($data['bulan']) == 12 && $data['tahun'] == 2025 && $flag_rekap_tpp == 1 && $date_dok > $batasHitungAbsen){ // jika rekap desember 2025 dan flag rekap tpp == 1
+                if(intval($data['bulan']) == 12 && $data['tahun'] == 2026 && $flag_rekap_tpp == 1 && $date_dok > $batasHitungAbsen){ // jika rekap desember 2025 dan flag rekap tpp == 1
                     $flagIgnoreAbsen = 1;
                 }
 
@@ -2379,13 +2379,13 @@
                     $data['list_dokpen_per_date'][$dok['nip']][$date_dok][] = $dok;
                     
                     // kode ini dipakai jika ada cuti yang melebihi 50% hari kerja
-                    // if($date_dok >= $startExcludeCuti && $date_dok <= $endExcludeCuti && ($dok['id_cuti'] == "00" || $dok['id_cuti'] == "20")){
-                    //     if(isset($excludeCuti[$dok['nip']])){
-                    //         $excludeCuti[$dok['nip']]++;
-                    //     } else {
-                    //         $excludeCuti[$dok['nip']] = 1;
-                    //     }
-                    // }
+                    if($date_dok >= $startExcludeCuti && $date_dok <= $endExcludeCuti && ($dok['id_cuti'] == "00" || $dok['id_cuti'] == "20")){
+                        if(isset($excludeCuti[$dok['nip']])){
+                            $excludeCuti[$dok['nip']]++;
+                        } else {
+                            $excludeCuti[$dok['nip']] = 1;
+                        }
+                    }
                     
                 }
             }

@@ -1770,7 +1770,7 @@ class M_Layanan extends CI_Model
 
         $this->db->select('a.keterangan, d.nama as user_inputer, c.created_date, b.filename, b.url, c.id, c.url_file,
                 e.nama_layanan, a.id_m_jenis_layanan, b.id as id_t_usul_ds_detail, a.flag_use_nomor_surat, a.id_t_nomor_surat')
-                ->from('t_usul_ds a')
+                ->from('t_usul_dss a')
                 ->join('t_usul_ds_detail b', 'a.id = b.id_t_usul_ds')
                 ->join('t_usul_ds_detail_progress c', 'b.id = c.id_t_usul_ds_detail')
                 ->join('m_user d', 'a.created_by = d.id')

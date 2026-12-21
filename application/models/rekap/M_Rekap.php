@@ -2475,7 +2475,7 @@
                     if($this->general_library->isProgrammer()){
                         // dd(intval($data['bulan']) == 6 && $data['tahun'] == 2025);
                     }
-                    if(intval($data['bulan']) == 12 && $data['tahun'] == 2025 && $flag_rekap_tpp == 1 && $l > $batasHitungAbsen){ // jika rekap desember 2025 dan flag rekap tpp == 1
+                    if(intval($data['bulan']) == 12 && $data['tahun'] == 2026 && $flag_rekap_tpp == 1 && $l > $batasHitungAbsen){ // jika rekap desember 2026 dan flag rekap tpp == 1
                         $flagIgnoreAbsen = 1;
                     }
                     if($flagIgnoreAbsen == 0){

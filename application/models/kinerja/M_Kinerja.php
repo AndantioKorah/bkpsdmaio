@@ -2921,6 +2921,7 @@
             $id_unitkerja = $datapegawai['skpd'];  
         }
 
+
         $lockTpp = $this->db->select('*')
                             ->from('t_lock_tpp')
                             ->where('flag_active', 1)
@@ -2928,6 +2929,23 @@
                             ->where('bulan', $bulan)
                             ->where('tahun', $tahun)
                             ->get()->row_array();
+        
+
+        $tanggal_cek = new DateTime($this->input->post('tanggal_absensi'));
+        $tanggal_batas = new DateTime('2026-12-19'); // Atau new DateTime('today') untuk hari ini
+
+
+        if($tahun == '2026' && $bulan == '12'){
+        if ($tanggal_cek < $tanggal_batas) {
+            $rs['code'] = 1;        
+            $rs['message'] = 'Berkas TPP '.$lockTpp['nama_param_unitkerja'].' periode '.getNamaBulan($lockTpp['bulan']).' '.$lockTpp['tahun'].' telah direkap. Verifikasi hanya bisa untuk peninjauan di atas tanggal 18 Desember 2026.';
+            return $rs;
+        } else {
+           $lockTpp = null;
+        }
+        }
+        
+
         
         if($lockTpp){
             $rs['code'] = 1;        
